@@ -1,0 +1,2970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperFamily — Garde d'enfants de confiance</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F4FAF6;
+    --warm-white: #F0FAF4;
+    --terracotta: #2E7D52;
+    --terracotta-light: #4CAF78;
+    --terracotta-dark: #1B5E38;
+    --sage: #26A69A;
+    --sage-light: #80CBC4;
+    --dusty-rose: #A5D6A7;
+    --charcoal: #1C2B20;
+    --warm-gray: #607060;
+    --light-border: #D8EAE0;
+    --gold: #81C784;
+    --shadow-soft: 0 4px 24px rgba(28,43,32,0.08);
+    --shadow-medium: 0 8px 40px rgba(28,43,32,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(244,250,246,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--light-border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--terracotta);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--charcoal); }
+
+  .nav-links { display: flex; align-items: center; gap: 36px; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--warm-gray);
+    font-size: 14px; font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  .nav-actions { display: flex; align-items: center; gap: 16px; }
+  .btn-ghost {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    color: var(--charcoal); padding: 10px 20px;
+    border-radius: 100px;
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: var(--light-border); }
+
+  .btn-primary {
+    background: var(--terracotta); color: white;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    padding: 10px 24px; border-radius: 100px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-1px); }
+
+  /* ===== VIEWS ===== */
+  .view { display: none; min-height: 100vh; padding-top: 76px; }
+  .view.active { display: block; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: calc(100vh - 76px);
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--warm-white) 0%, #EDF7F1 60%, #C8E6D8 100%);
+  }
+
+  .hero-shape {
+    position: absolute; right: -100px; top: -50px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(46,125,82,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero-shape-2 {
+    position: absolute; left: -80px; bottom: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(38,166,154,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 1200px; margin: 0 auto;
+    padding: 80px 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: white; border: 1px solid var(--light-border);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 12px; font-weight: 600;
+    color: var(--sage); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 28px;
+    animation: fadeInUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: ''; width: 8px; height: 8px;
+    background: var(--sage); border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 62px; line-height: 1.1;
+    font-weight: 700; color: var(--charcoal);
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--terracotta); font-style: italic; }
+
+  .hero p {
+    font-size: 17px; line-height: 1.7;
+    color: var(--warm-gray); max-width: 440px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; align-items: center;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .btn-large {
+    padding: 16px 36px; font-size: 15px;
+    border-radius: 100px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-large.primary {
+    background: var(--terracotta); color: white;
+  }
+  .btn-large.primary:hover { background: var(--terracotta-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,125,82,0.3); }
+  .btn-large.secondary {
+    background: white; color: var(--charcoal);
+    border: 1.5px solid var(--light-border);
+  }
+  .btn-large.secondary:hover { border-color: var(--terracotta); color: var(--terracotta); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 32px; margin-top: 48px;
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+  .stat-item { border-left: 2px solid var(--light-border); padding-left: 20px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700; color: var(--charcoal);
+  }
+  .stat-label { font-size: 13px; color: var(--warm-gray); margin-top: 2px; }
+
+  /* Hero Card Grid */
+  .hero-visual {
+    animation: fadeInRight 0.8s 0.2s ease both;
+    position: relative;
+  }
+
+  .educator-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; position: relative;
+  }
+
+  .educator-card-mini {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--shadow-medium);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+  }
+  .educator-card-mini:hover { transform: translateY(-4px); }
+  .educator-card-mini:nth-child(2) { margin-top: 32px; }
+  .educator-card-mini:nth-child(4) { margin-top: -32px; }
+
+  .card-avatar {
+    width: 52px; height: 52px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 12px;
+  }
+  .card-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+  .card-role { font-size: 12px; color: var(--warm-gray); margin-bottom: 10px; }
+  .card-stars { color: var(--gold); font-size: 12px; margin-bottom: 8px; }
+  .card-tag {
+    display: inline-block;
+    background: var(--cream);
+    color: var(--warm-gray);
+    font-size: 11px; padding: 4px 10px;
+    border-radius: 100px; font-weight: 500;
+  }
+  .card-price {
+    font-weight: 700; font-size: 16px;
+    color: var(--terracotta); margin-top: 8px;
+  }
+
+  .floating-badge {
+    position: absolute; z-index: 10;
+    background: white;
+    border-radius: 16px;
+    padding: 12px 18px;
+    box-shadow: var(--shadow-medium);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 500;
+    animation: float 3s ease-in-out infinite;
+  }
+  .floating-badge.top-right { top: -20px; right: -30px; animation-delay: -1s; }
+  .floating-badge.bottom-left { bottom: -20px; left: -30px; }
+  .floating-badge .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--sage); flex-shrink: 0;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--terracotta); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px; font-weight: 700;
+    line-height: 1.2; letter-spacing: -1.5px;
+    color: var(--charcoal); margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--warm-gray);
+    line-height: 1.7; max-width: 520px;
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  #how-it-works { background: white; border-radius: 40px; margin: 0 24px 0; max-width: none; padding: 100px 80px; }
+
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 60px; }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex; gap: 24px; padding: 28px 0;
+    border-bottom: 1px solid var(--light-border);
+    transition: all 0.3s;
+  }
+  .step:last-child { border-bottom: none; }
+  .step:hover .step-icon { background: var(--terracotta); color: white; transform: scale(1.05); }
+
+  .step-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 14px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s;
+  }
+  .step-content h4 {
+    font-weight: 600; font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .step-content p { font-size: 14px; color: var(--warm-gray); line-height: 1.6; }
+
+  .how-visual {
+    background: linear-gradient(145deg, var(--cream) 0%, #C8E6D8 100%);
+    border-radius: 32px; padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .how-visual-inner { position: relative; z-index: 1; }
+  .phone-mockup {
+    background: white;
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: var(--shadow-medium);
+  }
+  .phone-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .phone-title { font-weight: 600; font-size: 15px; }
+  .phone-subtitle { font-size: 12px; color: var(--warm-gray); }
+  .result-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cream);
+  }
+  .result-item:last-child { border-bottom: none; }
+  .result-ava {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .result-name { font-weight: 600; font-size: 14px; }
+  .result-info { font-size: 12px; color: var(--warm-gray); margin-top: 2px; }
+  .result-price { margin-left: auto; font-weight: 700; color: var(--terracotta); font-size: 15px; }
+  .match-badge {
+    display: inline-block; background: var(--sage); color: white;
+    font-size: 10px; font-weight: 700; padding: 3px 8px;
+    border-radius: 100px; margin-top: 3px;
+  }
+
+  /* ===== EDUCATORS SECTION ===== */
+  .educators-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+  .educators-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+  .educator-card {
+    background: white; border-radius: 24px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .educator-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-medium); }
+
+  .card-header-bg {
+    height: 120px;
+    position: relative; overflow: hidden;
+  }
+  .card-header-bg.terracotta { background: linear-gradient(135deg, var(--terracotta), var(--sage)); }
+  .card-header-bg.sage { background: linear-gradient(135deg, var(--sage), #B5D4B8); }
+  .card-header-bg.gold { background: linear-gradient(135deg, var(--gold), #E8C87A); }
+
+  .card-avatar-large {
+    width: 72px; height: 72px; border-radius: 50%;
+    position: absolute; bottom: -24px; left: 24px;
+    border: 4px solid white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .card-body { padding: 36px 24px 24px; }
+  .card-body .name { font-weight: 700; font-size: 18px; margin-bottom: 2px; }
+  .card-body .location { font-size: 13px; color: var(--warm-gray); margin-bottom: 12px; }
+  .card-body .bio { font-size: 14px; color: var(--warm-gray); line-height: 1.6; margin-bottom: 16px; }
+
+  .card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tag {
+    background: var(--cream); color: var(--warm-gray);
+    font-size: 12px; font-weight: 500;
+    padding: 5px 12px; border-radius: 100px;
+  }
+
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 16px; border-top: 1px solid var(--light-border);
+  }
+  .card-rating { display: flex; align-items: center; gap: 6px; }
+  .stars { color: var(--gold); font-size: 13px; }
+  .rating-text { font-size: 13px; color: var(--warm-gray); }
+  .card-rate { font-weight: 700; font-size: 16px; color: var(--terracotta); }
+  .card-rate span { font-weight: 400; font-size: 13px; color: var(--warm-gray); }
+
+  .btn-book {
+    width: 100%; background: var(--charcoal); color: white;
+    border: none; cursor: pointer; padding: 14px;
+    border-radius: 14px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    margin-top: 16px; transition: all 0.2s;
+  }
+  .btn-book:hover { background: var(--terracotta); }
+
+  /* ===== SEARCH SECTION ===== */
+  .search-section {
+    background: var(--charcoal);
+    border-radius: 40px;
+    padding: 80px;
+    margin: 0 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .search-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(46,125,82,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .search-section .section-title { color: white; }
+  .search-section .section-sub { color: rgba(255,255,255,0.6); }
+  .search-section .section-label { color: var(--terracotta-light); }
+
+  .search-bar {
+    display: flex; gap: 12px; margin-top: 40px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px; padding: 12px;
+    position: relative; z-index: 1;
+  }
+
+  .search-field {
+    flex: 1; display: flex; align-items: center; gap: 12px;
+    padding: 0 20px;
+  }
+  .search-field + .search-field {
+    border-left: 1px solid rgba(255,255,255,0.1);
+  }
+  .search-icon { font-size: 18px; }
+  .search-input {
+    background: none; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; color: white; flex: 1;
+    padding: 10px 0;
+  }
+  .search-input::placeholder { color: rgba(255,255,255,0.4); }
+  .search-btn {
+    background: var(--terracotta); color: white;
+    border: none; cursor: pointer; padding: 14px 32px;
+    border-radius: 12px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600; white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .search-btn:hover { background: var(--terracotta-light); transform: scale(1.02); }
+
+  .filter-chips { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+  .chip {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .chip:hover, .chip.active {
+    background: var(--terracotta); border-color: var(--terracotta); color: white;
+  }
+
+  /* ===== DASHBOARD ===== */
+  .dashboard { padding: 32px 48px; }
+  .dashboard-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .dashboard-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+  }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+  .stat-card {
+    background: white; border-radius: 20px;
+    padding: 28px; box-shadow: var(--shadow-soft);
+    position: relative; overflow: hidden;
+  }
+  .stat-card::after {
+    content: '';
+    position: absolute; top: -30px; right: -30px;
+    width: 100px; height: 100px; border-radius: 50%;
+    opacity: 0.08;
+  }
+  .stat-card.c1::after { background: var(--terracotta); }
+  .stat-card.c2::after { background: var(--sage); }
+  .stat-card.c3::after { background: var(--gold); }
+  .stat-card.c4::after { background: var(--dusty-rose); }
+
+  .stat-card-icon { font-size: 28px; margin-bottom: 16px; }
+  .stat-card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .stat-card-label { font-size: 13px; color: var(--warm-gray); }
+  .stat-card-change {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600;
+    color: var(--sage); margin-top: 8px;
+  }
+
+  .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px; }
+
+  .panel {
+    background: white; border-radius: 24px;
+    padding: 32px; box-shadow: var(--shadow-soft);
+  }
+  .panel h3 {
+    font-weight: 700; font-size: 18px;
+    margin-bottom: 24px; display: flex;
+    align-items: center; justify-content: space-between;
+  }
+  .panel h3 a {
+    font-size: 13px; color: var(--terracotta);
+    text-decoration: none; font-weight: 500;
+    cursor: pointer;
+  }
+
+  .booking-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 0; border-bottom: 1px solid var(--cream);
+  }
+  .booking-item:last-child { border-bottom: none; }
+  .booking-ava {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .booking-info { flex: 1; }
+  .booking-name { font-weight: 600; font-size: 14px; }
+  .booking-time { font-size: 12px; color: var(--warm-gray); margin-top: 2px; }
+  .booking-status {
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  .status-confirmed { background: #E8F5EE; color: var(--sage); }
+  .status-pending { background: #E8F5EE; color: var(--gold); }
+  .status-completed { background: var(--cream); color: var(--warm-gray); }
+
+  .revenue-bar {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 12px;
+  }
+  .bar-label { font-size: 13px; color: var(--warm-gray); width: 80px; }
+  .bar-track {
+    flex: 1; height: 8px; background: var(--cream);
+    border-radius: 100px; overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%; background: var(--terracotta); border-radius: 100px;
+    transition: width 1s ease;
+  }
+  .bar-value { font-size: 13px; font-weight: 600; width: 60px; text-align: right; }
+
+  /* ===== PROFILE VIEW ===== */
+  .profile-view { padding: 40px 48px; max-width: 900px; margin: 0 auto; }
+  .profile-hero {
+    background: white; border-radius: 32px;
+    padding: 40px; margin-bottom: 24px;
+    display: flex; gap: 40px; align-items: flex-start;
+    box-shadow: var(--shadow-soft);
+  }
+  .profile-ava-large {
+    width: 120px; height: 120px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--cream), #C8E6D8);
+    border: 4px solid var(--light-border);
+  }
+  .profile-details .name { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; }
+  .profile-details .title { color: var(--warm-gray); font-size: 16px; margin: 6px 0 16px; }
+  .profile-meta { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+  .meta-item { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--warm-gray); }
+  .profile-actions { display: flex; gap: 12px; margin-top: auto; }
+  .btn-outline {
+    padding: 12px 28px; border: 1.5px solid var(--charcoal);
+    background: none; border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--charcoal); transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--charcoal); color: white; }
+
+  /* ===== MESSAGING ===== */
+  .messaging { display: grid; grid-template-columns: 320px 1fr; height: calc(100vh - 76px); }
+  .chat-list {
+    border-right: 1px solid var(--light-border);
+    background: white; overflow-y: auto;
+  }
+  .chat-list-header {
+    padding: 24px; border-bottom: 1px solid var(--light-border);
+    font-weight: 700; font-size: 18px;
+  }
+  .chat-item {
+    display: flex; gap: 14px; padding: 16px 24px;
+    cursor: pointer; transition: background 0.15s;
+    border-bottom: 1px solid var(--cream);
+  }
+  .chat-item:hover { background: var(--cream); }
+  .chat-item.active { background: #FFF0EB; }
+  .chat-ava {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    background: var(--cream);
+  }
+  .chat-meta { flex: 1; min-width: 0; }
+  .chat-name { font-weight: 600; font-size: 14px; }
+  .chat-preview { font-size: 13px; color: var(--warm-gray); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chat-time { font-size: 11px; color: var(--warm-gray); }
+  .chat-unread {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--terracotta); color: white;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .chat-window { display: flex; flex-direction: column; background: var(--cream); }
+  .chat-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 32px; background: white;
+    border-bottom: 1px solid var(--light-border);
+  }
+  .chat-header .name { font-weight: 700; font-size: 16px; }
+  .chat-header .status { font-size: 13px; color: var(--sage); }
+  .chat-header .online-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sage); display: inline-block; margin-right: 6px;
+  }
+
+  .chat-messages { flex: 1; overflow-y: auto; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+
+  .message { max-width: 60%; }
+  .message.sent { align-self: flex-end; }
+  .message.received { align-self: flex-start; }
+  .message-bubble {
+    padding: 14px 18px; border-radius: 20px;
+    font-size: 14px; line-height: 1.6;
+  }
+  .message.sent .message-bubble {
+    background: var(--terracotta); color: white;
+    border-bottom-right-radius: 6px;
+  }
+  .message.received .message-bubble {
+    background: white;
+    border-bottom-left-radius: 6px;
+    box-shadow: var(--shadow-soft);
+  }
+  .message-time { font-size: 11px; color: var(--warm-gray); margin-top: 6px; text-align: right; }
+
+  .chat-input-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 20px 32px; background: white;
+    border-top: 1px solid var(--light-border);
+  }
+  .chat-input {
+    flex: 1; background: var(--cream);
+    border: 1px solid var(--light-border);
+    border-radius: 100px; padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--terracotta); }
+  .send-btn {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--terracotta); color: white;
+    border: none; cursor: pointer; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .send-btn:hover { background: var(--terracotta-dark); transform: scale(1.05); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--charcoal); color: white;
+    padding: 80px 48px 40px;
+    margin-top: 60px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700;
+    color: white; margin-bottom: 16px;
+  }
+  .footer-brand .logo span { color: var(--terracotta); }
+  .footer-brand p { color: rgba(255,255,255,0.5); font-size: 14px; line-height: 1.7; max-width: 260px; }
+  .footer-col h5 { font-weight: 700; font-size: 14px; margin-bottom: 20px; color: rgba(255,255,255,0.9); }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.5);
+    font-size: 14px; text-decoration: none; margin-bottom: 12px;
+    transition: color 0.2s; cursor: pointer;
+  }
+  .footer-col a:hover { color: white; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 13px; color: rgba(255,255,255,0.4);
+  }
+  .commission-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,125,82,0.2); border: 1px solid rgba(46,125,82,0.3);
+    color: var(--terracotta-light); padding: 8px 16px;
+    border-radius: 100px; font-size: 12px; font-weight: 600;
+  }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(28,43,32,0.6); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: white; border-radius: 32px;
+    padding: 48px; max-width: 480px; width: 90%;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; margin-bottom: 8px;
+  }
+  .modal p { color: var(--warm-gray); font-size: 14px; margin-bottom: 32px; }
+  .modal-tabs {
+    display: flex; gap: 0;
+    background: var(--cream); border-radius: 14px;
+    padding: 4px; margin-bottom: 28px;
+  }
+  .modal-tab {
+    flex: 1; padding: 10px; border: none; background: none;
+    border-radius: 10px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--warm-gray); transition: all 0.2s;
+  }
+  .modal-tab.active { background: white; color: var(--charcoal); font-weight: 600; box-shadow: var(--shadow-soft); }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: block; color: var(--charcoal); }
+  .form-input {
+    width: 100%; padding: 14px 18px;
+    border: 1.5px solid var(--light-border);
+    border-radius: 14px; font-family: 'DM Sans', sans-serif;
+    font-size: 15px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: var(--terracotta); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: var(--cream); cursor: pointer;
+    font-size: 18px; display: flex; align-items: center; justify-content: center;
+    color: var(--warm-gray); transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--light-border); color: var(--charcoal); }
+
+  .divider { display: flex; align-items: center; gap: 16px; margin: 20px 0; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--light-border); }
+  .divider span { font-size: 13px; color: var(--warm-gray); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; padding: 60px 24px; }
+    .hero-visual { display: none; }
+    .hero h1 { font-size: 42px; }
+    section { padding: 60px 24px; }
+    .educators-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .search-section { padding: 48px 24px; margin: 0 12px 40px; }
+    .search-bar { flex-direction: column; }
+    .messaging { grid-template-columns: 1fr; }
+    .chat-list { display: none; }
+    .how-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Tabs for user type section */
+  .user-tabs { display: flex; gap: 0; background: var(--cream); border-radius: 100px; padding: 4px; width: fit-content; margin-bottom: 60px; }
+  .user-tab {
+    padding: 12px 28px; border: none; background: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+    color: var(--warm-gray); border-radius: 100px; transition: all 0.25s;
+  }
+  .user-tab.active { background: var(--terracotta); color: white; font-weight: 600; }
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .feature-card {
+    background: white; border-radius: 20px; padding: 28px;
+    box-shadow: var(--shadow-soft); transition: transform 0.3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-icon {
+    width: 52px; height: 52px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 20px;
+  }
+  .feature-icon.terracotta { background: #E8F5EE; }
+  .feature-icon.sage { background: #E0F4F2; }
+  .feature-icon.gold { background: #EAF5EB; }
+  .feature-card h4 { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+  .feature-card p { font-size: 14px; color: var(--warm-gray); line-height: 1.6; }
+
+  /* ===== ONBOARDING ÉDUCATEUR ===== */
+  .onboarding-wrap {
+    min-height: calc(100vh - 76px);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+  }
+
+  .onboarding-sidebar {
+    background: var(--charcoal);
+    padding: 48px 40px;
+    position: sticky; top: 76px;
+    height: calc(100vh - 76px);
+    overflow-y: auto;
+  }
+
+  .ob-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: white; margin-bottom: 48px;
+  }
+  .ob-logo span { color: var(--terracotta-light); }
+
+  .ob-steps { display: flex; flex-direction: column; gap: 0; }
+
+  .ob-step {
+    display: flex; gap: 18px; align-items: flex-start;
+    padding: 20px 0; cursor: pointer;
+    position: relative;
+  }
+  .ob-step:not(:last-child)::after {
+    content: '';
+    position: absolute; left: 19px; top: 52px;
+    width: 2px; height: calc(100% - 20px);
+    background: rgba(255,255,255,0.1);
+  }
+  .ob-step.done:not(:last-child)::after { background: var(--terracotta); }
+
+  .ob-step-num {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.4);
+    border: 2px solid rgba(255,255,255,0.1);
+    transition: all 0.3s; position: relative; z-index: 1;
+  }
+  .ob-step.active .ob-step-num {
+    background: var(--terracotta); color: white;
+    border-color: var(--terracotta);
+    box-shadow: 0 0 0 4px rgba(46,125,82,0.25);
+  }
+  .ob-step.done .ob-step-num {
+    background: var(--terracotta); color: white;
+    border-color: var(--terracotta);
+  }
+
+  .ob-step-info { padding-top: 8px; }
+  .ob-step-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35); margin-bottom: 4px;
+  }
+  .ob-step.active .ob-step-label { color: var(--terracotta-light); }
+  .ob-step.done .ob-step-label { color: var(--terracotta-light); }
+
+  .ob-step-title {
+    font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.4);
+    line-height: 1.3;
+  }
+  .ob-step.active .ob-step-title { color: white; }
+  .ob-step.done .ob-step-title { color: rgba(255,255,255,0.7); }
+
+  .ob-progress-bar {
+    margin-top: auto; padding-top: 48px;
+  }
+  .ob-progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 10px;
+  }
+  .ob-track {
+    height: 4px; background: rgba(255,255,255,0.1); border-radius: 100px;
+  }
+  .ob-fill {
+    height: 100%; background: var(--terracotta); border-radius: 100px;
+    transition: width 0.5s ease;
+  }
+
+  /* Main onboarding content */
+  .ob-main {
+    padding: 60px 80px;
+    overflow-y: auto;
+    max-height: calc(100vh - 76px);
+  }
+
+  .ob-page { display: none; }
+  .ob-page.active { display: block; animation: fadeInUp 0.4s ease both; }
+
+  .ob-header { margin-bottom: 48px; }
+  .ob-step-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,125,82,0.1); color: var(--terracotta);
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; padding: 8px 16px;
+    border-radius: 100px; margin-bottom: 20px;
+    border: 1px solid rgba(46,125,82,0.2);
+  }
+  .ob-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    line-height: 1.2; letter-spacing: -1px;
+    color: var(--charcoal); margin-bottom: 12px;
+  }
+  .ob-sub { font-size: 15px; color: var(--warm-gray); line-height: 1.7; max-width: 540px; }
+
+  /* Form sections */
+  .ob-section {
+    background: white; border-radius: 24px;
+    padding: 36px; margin-bottom: 24px;
+    box-shadow: var(--shadow-soft);
+  }
+  .ob-section-title {
+    font-weight: 700; font-size: 16px;
+    color: var(--charcoal); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ob-section-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(46,125,82,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+
+  /* Upload zones */
+  .upload-zone {
+    border: 2px dashed var(--light-border);
+    border-radius: 20px; padding: 40px 24px;
+    text-align: center; cursor: pointer;
+    transition: all 0.25s; position: relative;
+    background: var(--cream);
+  }
+  .upload-zone:hover {
+    border-color: var(--terracotta);
+    background: rgba(46,125,82,0.04);
+  }
+  .upload-zone.uploaded {
+    border-color: var(--terracotta);
+    background: rgba(46,125,82,0.06);
+    border-style: solid;
+  }
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+  .upload-icon { font-size: 36px; margin-bottom: 12px; }
+  .upload-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  .upload-sub { font-size: 13px; color: var(--warm-gray); }
+  .upload-success {
+    display: none; align-items: center; gap: 10px;
+    background: rgba(46,125,82,0.1); border-radius: 12px;
+    padding: 12px 18px; margin-top: 16px;
+    font-size: 13px; font-weight: 600; color: var(--terracotta);
+  }
+  .upload-zone.uploaded .upload-success { display: flex; }
+
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* Photo upload */
+  .photo-upload-zone {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 3px dashed var(--light-border);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; cursor: pointer; margin: 0 auto 24px;
+    position: relative; background: var(--cream);
+    transition: all 0.25s; font-size: 13px; color: var(--warm-gray);
+    text-align: center; gap: 8px;
+  }
+  .photo-upload-zone:hover { border-color: var(--terracotta); background: rgba(46,125,82,0.04); }
+  .photo-upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; border-radius: 50%; }
+  .photo-upload-zone .photo-icon { font-size: 32px; }
+
+  /* Services grid */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .service-card {
+    border: 2px solid var(--light-border); border-radius: 16px;
+    padding: 18px 14px; text-align: center; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .service-card:hover { border-color: var(--terracotta); }
+  .service-card.selected {
+    border-color: var(--terracotta);
+    background: rgba(46,125,82,0.06);
+  }
+  .service-card .s-icon { font-size: 28px; margin-bottom: 8px; }
+  .service-card .s-label { font-size: 13px; font-weight: 600; }
+  .service-card .s-check {
+    display: none; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--terracotta); color: white;
+    font-size: 12px; align-items: center; justify-content: center;
+    margin: 8px auto 0;
+  }
+  .service-card.selected .s-check { display: flex; }
+
+  /* Age ranges */
+  .age-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .age-chip {
+    padding: 10px 20px; border-radius: 100px;
+    border: 2px solid var(--light-border); cursor: pointer;
+    font-size: 14px; font-weight: 500; transition: all 0.2s;
+  }
+  .age-chip:hover { border-color: var(--terracotta); }
+  .age-chip.selected { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+
+  /* Availability grid */
+  .avail-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+  .avail-day {
+    text-align: center; border-radius: 14px;
+    border: 2px solid var(--light-border); padding: 14px 8px;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .avail-day:hover { border-color: var(--terracotta); }
+  .avail-day.selected { background: var(--terracotta); color: white; border-color: var(--terracotta); }
+  .avail-day .d-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .avail-day .d-icon { font-size: 18px; }
+
+  /* Rating preview */
+  .profile-preview {
+    background: white; border-radius: 24px;
+    padding: 32px; box-shadow: var(--shadow-medium);
+    max-width: 360px;
+  }
+
+  /* Verification status banner */
+  .verif-banner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; border-radius: 16px;
+    margin-bottom: 24px;
+  }
+  .verif-banner.pending { background: #FFF8E8; border: 1px solid #F0D080; }
+  .verif-banner.success { background: rgba(46,125,82,0.08); border: 1px solid rgba(46,125,82,0.25); }
+  .verif-banner-icon { font-size: 28px; }
+  .verif-banner-title { font-weight: 700; font-size: 15px; }
+  .verif-banner-sub { font-size: 13px; color: var(--warm-gray); margin-top: 3px; }
+
+  /* Nav buttons */
+  .ob-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 40px; padding-top: 32px;
+    border-top: 1px solid var(--light-border);
+  }
+  .btn-prev {
+    display: flex; align-items: center; gap: 8px;
+    background: none; border: 1.5px solid var(--light-border);
+    padding: 14px 28px; border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    color: var(--warm-gray); transition: all 0.2s;
+  }
+  .btn-prev:hover { border-color: var(--charcoal); color: var(--charcoal); }
+  .btn-next {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--terracotta); color: white;
+    border: none; padding: 14px 36px; border-radius: 100px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 700;
+    transition: all 0.2s; box-shadow: 0 4px 16px rgba(46,125,82,0.3);
+  }
+  .btn-next:hover { background: var(--terracotta-dark); transform: translateY(-2px); }
+
+  /* Tarif input */
+  .tarif-input-wrap {
+    display: flex; align-items: center;
+    border: 2px solid var(--light-border); border-radius: 16px;
+    overflow: hidden; transition: border-color 0.2s;
+    background: white;
+  }
+  .tarif-input-wrap:focus-within { border-color: var(--terracotta); }
+  .tarif-prefix {
+    padding: 14px 18px; background: var(--cream);
+    font-weight: 700; font-size: 18px; color: var(--charcoal);
+    border-right: 2px solid var(--light-border);
+  }
+  .tarif-input {
+    border: none; outline: none; padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif; font-size: 18px;
+    font-weight: 700; color: var(--terracotta); width: 120px;
+  }
+  .tarif-suffix { padding: 14px 18px; color: var(--warm-gray); font-size: 14px; }
+
+  /* Congrats screen */
+  .congrats-screen {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center;
+    min-height: 60vh; padding: 40px;
+  }
+  .congrats-icon {
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(46,125,82,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; margin-bottom: 32px;
+    animation: pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .congrats-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700;
+    margin-bottom: 16px; letter-spacing: -1px;
+  }
+  .congrats-screen p {
+    font-size: 16px; color: var(--warm-gray);
+    max-width: 440px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .checklist {
+    display: flex; flex-direction: column; gap: 12px;
+    width: 100%; max-width: 400px; margin-bottom: 48px;
+  }
+  .check-item {
+    display: flex; align-items: center; gap: 14px;
+    background: white; padding: 16px 20px; border-radius: 14px;
+    box-shadow: var(--shadow-soft); font-size: 14px; font-weight: 500;
+  }
+  .check-item .ci-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(46,125,82,0.12); color: var(--terracotta);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; flex-shrink: 0;
+  }
+
+  /* Notification toast */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px;
+    background: var(--charcoal); color: white;
+    padding: 16px 24px; border-radius: 16px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 14px; z-index: 300;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 20px; }
+
+  /* ADMIN */
+  .admin-sidebar {
+    position: fixed; left: 0; top: 76px; bottom: 0;
+    width: 260px; background: white;
+    border-right: 1px solid var(--light-border);
+    padding: 32px 0; overflow-y: auto;
+  }
+  .sidebar-nav a {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 32px; font-size: 14px; font-weight: 500;
+    color: var(--warm-gray); text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sidebar-nav a:hover { background: var(--cream); color: var(--charcoal); }
+  .sidebar-nav a.active { background: #E8F5EE; color: var(--terracotta); font-weight: 600; border-right: 3px solid var(--terracotta); }
+  .sidebar-nav a .icon { font-size: 18px; width: 24px; text-align: center; }
+  .admin-main { margin-left: 260px; padding: 40px 48px; }
+
+  .admin-table {
+    width: 100%; border-collapse: collapse;
+    background: white; border-radius: 20px;
+    overflow: hidden; box-shadow: var(--shadow-soft);
+  }
+  .admin-table th {
+    text-align: left; padding: 16px 24px;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--warm-gray);
+    background: var(--cream); border-bottom: 1px solid var(--light-border);
+  }
+  .admin-table td {
+    padding: 16px 24px; font-size: 14px;
+    border-bottom: 1px solid var(--cream);
+    vertical-align: middle;
+  }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .admin-table tr:hover td { background: #FFFAF7; }
+
+  .badge {
+    display: inline-block; padding: 4px 12px;
+    border-radius: 100px; font-size: 11px; font-weight: 700;
+  }
+  .badge-active { background: #E8F5EE; color: #2E7D52; }
+  .badge-pending { background: #E8F5EE; color: #81C784; }
+  .badge-suspended { background: #E8F5EE; color: #E53935; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <div class="nav-logo">Super<span>Family</span></div>
+  <div class="nav-links">
+    <a onclick="showView('home')">Accueil</a>
+    <a onclick="showView('search')">Trouver un éducateur</a>
+    <a onclick="showView('onboarding')">Devenir éducateur</a>
+    <a onclick="showView('messaging')">Messages</a>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="openModal('login')">Connexion</button>
+    <button class="btn-primary" onclick="openModal('signup')">Créer un compte</button>
+    <button class="btn-ghost" onclick="showView('admin')" style="font-size:12px;color:var(--warm-gray)">🔧 Admin</button>
+  </div>
+</nav>
+
+<!-- ===== HOME VIEW ===== -->
+<div id="view-home" class="view active">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-shape"></div>
+    <div class="hero-shape-2"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">✦ Plus de 850 éducateurs certifiés</div>
+        <h1>La garde de vos enfants en <em>toute confiance</em></h1>
+        <p>Connectez-vous avec des éducateurs qualifiés près de chez vous. Réservez, payez et suivez chaque prestation en toute sérénité.</p>
+        <div class="hero-cta">
+          <button class="btn-large primary" onclick="showView('search')">Trouver un éducateur</button>
+          <button class="btn-large secondary" onclick="showView('educators')">Je suis éducateur</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">850+</div>
+            <div class="stat-label">Éducateurs vérifiés</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4.9★</div>
+            <div class="stat-label">Note moyenne</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">12k+</div>
+            <div class="stat-label">Familles accompagnées</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="floating-badge top-right">
+          <div class="dot"></div>
+          <span>Sophie disponible maintenant</span>
+        </div>
+        <div class="educator-cards">
+          <div class="educator-card-mini">
+            <div class="card-avatar" style="background:#E8F5EE">👩‍🏫</div>
+            <div class="card-name">Sophie M.</div>
+            <div class="card-role">Éducatrice certifiée</div>
+            <div class="card-stars">★★★★★</div>
+            <div class="card-tag">Petite enfance</div>
+            <div class="card-price">18$/h</div>
+          </div>
+          <div class="educator-card-mini">
+            <div class="card-avatar" style="background:#E0F4F2">👨‍🎨</div>
+            <div class="card-name">Marc L.</div>
+            <div class="card-role">Éducateur sportif</div>
+            <div class="card-stars">★★★★☆</div>
+            <div class="card-tag">Activités créatives</div>
+            <div class="card-price">22$/h</div>
+          </div>
+          <div class="educator-card-mini">
+            <div class="card-avatar" style="background:#EAF5EB">👩‍🎓</div>
+            <div class="card-name">Léa P.</div>
+            <div class="card-role">Garde d'enfants</div>
+            <div class="card-stars">★★★★★</div>
+            <div class="card-tag">Besoins spéciaux</div>
+            <div class="card-price">25$/h</div>
+          </div>
+          <div class="educator-card-mini">
+            <div class="card-avatar" style="background:#E8F5EE">👩‍⚕️</div>
+            <div class="card-name">Amina K.</div>
+            <div class="card-role">Puéricultrice</div>
+            <div class="card-stars">★★★★★</div>
+            <div class="card-tag">Nourrissons</div>
+            <div class="card-price">30$/h</div>
+          </div>
+        </div>
+        <div class="floating-badge bottom-left">
+          <span>💳</span>
+          <span>Paiement sécurisé</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div id="how-it-works">
+    <div style="max-width:1100px; margin:0 auto;">
+      <div class="section-label">Comment ça marche</div>
+      <div class="section-title">Simple, rapide et sécurisé</div>
+      <div class="how-grid">
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon">🔍</div>
+            <div class="step-content">
+              <h4>Recherchez un éducateur</h4>
+              <p>Filtrez par localisation, disponibilité, tarif et spécialité. Notre algorithme de matching trouve les meilleurs profils pour votre famille.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon">💬</div>
+            <div class="step-content">
+              <h4>Échangez et réservez</h4>
+              <p>Discutez directement via notre messagerie interne sécurisée, puis confirmez votre réservation en quelques clics.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon">💳</div>
+            <div class="step-content">
+              <h4>Payez en toute sécurité</h4>
+              <p>Le paiement s'effectue exclusivement via la plateforme. L'éducateur reçoit 60% de chaque transaction automatiquement.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-icon">⭐</div>
+            <div class="step-content">
+              <h4>Évaluez la prestation</h4>
+              <p>Après chaque service, laissez un avis pour aider la communauté et aider les meilleurs éducateurs à se démarquer.</p>
+            </div>
+          </div>
+        </div>
+        <div class="how-visual">
+          <div class="how-visual-inner">
+            <div class="phone-mockup">
+              <div class="phone-header">
+                <div style="font-size:24px">🔍</div>
+                <div>
+                  <div class="phone-title">Meilleurs correspondances</div>
+                  <div class="phone-subtitle">3 éducateurs trouvés près de vous</div>
+                </div>
+              </div>
+              <div class="result-item">
+                <div class="result-ava" style="background:#E8F5EE">👩‍🏫</div>
+                <div>
+                  <div class="result-name">Sophie Marchand</div>
+                  <div class="result-info">⭐ 4.9 · 3.2km · Disponible</div>
+                  <div class="match-badge">✦ 98% match</div>
+                </div>
+                <div class="result-price">18$/h</div>
+              </div>
+              <div class="result-item">
+                <div class="result-ava" style="background:#E0F4F2">👨‍🎨</div>
+                <div>
+                  <div class="result-name">Marc Lavoie</div>
+                  <div class="result-info">⭐ 4.7 · 1.8km · Demain</div>
+                  <div class="match-badge" style="background:var(--gold)">✦ 91% match</div>
+                </div>
+                <div class="result-price">22$/h</div>
+              </div>
+              <div class="result-item">
+                <div class="result-ava" style="background:#EAF5EB">👩‍🎓</div>
+                <div>
+                  <div class="result-name">Léa Paradis</div>
+                  <div class="result-info">⭐ 5.0 · 4.1km · Ce soir</div>
+                  <div class="match-badge">✦ 87% match</div>
+                </div>
+                <div class="result-price">25$/h</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-label">Fonctionnalités</div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px;">
+      <div class="section-title" style="margin-bottom:0">Tout ce dont vous avez besoin</div>
+      <div class="user-tabs" style="margin-bottom:0">
+        <button class="user-tab active" onclick="switchTab(this, 'parents')">Pour les parents</button>
+        <button class="user-tab" onclick="switchTab(this, 'educateurs')">Pour les éducateurs</button>
+      </div>
+    </div>
+    
+    <div id="features-parents" class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon terracotta">🔎</div>
+        <h4>Recherche intelligente</h4>
+        <p>Filtrez par localisation, type de service, disponibilité, tarif et notes. Trouvez exactement ce dont vous avez besoin.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sage">🤝</div>
+        <h4>Matching intelligent</h4>
+        <p>Notre algorithme analyse les notes, taux de réponse et pertinence pour vous proposer les meilleures correspondances.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">💬</div>
+        <h4>Messagerie sécurisée</h4>
+        <p>Communiquez directement avec les éducateurs via notre messagerie interne, sans partager vos informations personnelles.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon terracotta">📅</div>
+        <h4>Réservation simplifiée</h4>
+        <p>Réservez en quelques clics avec confirmation immédiate. Gérez tous vos rendez-vous depuis votre espace personnel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sage">💳</div>
+        <h4>Paiement sécurisé</h4>
+        <p>Payez en ligne en toute confiance. Vos données bancaires sont protégées par un chiffrement de niveau bancaire.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">⭐</div>
+        <h4>Avis vérifiés</h4>
+        <p>Consultez les évaluations authentiques d'autres parents et laissez vos avis pour aider la communauté.</p>
+      </div>
+    </div>
+
+    <div id="features-educateurs" class="features-grid" style="display:none">
+      <div class="feature-card">
+        <div class="feature-icon terracotta">📊</div>
+        <h4>Tableau de bord revenus</h4>
+        <p>Suivez vos gains en temps réel. Vous recevez 60% de chaque transaction, versés automatiquement sur votre compte.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sage">🗓️</div>
+        <h4>Gestion des disponibilités</h4>
+        <p>Définissez facilement vos plages horaires et gérez vos demandes entrantes depuis votre espace professionnel.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">🏆</div>
+        <h4>Mise en avant automatique</h4>
+        <p>Les meilleures notes et la régularité vous propulsent en tête des résultats de recherche automatiquement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon terracotta">💼</div>
+        <h4>Profil professionnel</h4>
+        <p>Créez un profil détaillé avec vos certifications, spécialités et tarifs pour attirer les familles qui vous correspondent.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon sage">📈</div>
+        <h4>Statistiques détaillées</h4>
+        <p>Analysez votre taux de réponse, taux de complétion et l'évolution de votre activité mois par mois.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon gold">🏦</div>
+        <h4>Gestion bancaire</h4>
+        <p>Ajoutez et gérez vos informations bancaires sécurisées pour recevoir vos paiements en toute simplicité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Super<span>Family</span></div>
+        <p>La plateforme qui connecte les familles aux meilleurs professionnels de la garde d'enfants, en toute confiance.</p>
+        <div class="commission-badge" style="margin-top:24px">💰 Modèle : 60% éducateur · 40% plateforme</div>
+      </div>
+      <div class="footer-col">
+        <h5>Parents</h5>
+        <a>Trouver un éducateur</a>
+        <a>Comment ça marche</a>
+        <a>Sécurité</a>
+        <a>Paiements</a>
+      </div>
+      <div class="footer-col">
+        <h5>Éducateurs</h5>
+        <a>Devenir éducateur</a>
+        <a>Nos tarifs</a>
+        <a>Ressources</a>
+        <a>Certifications</a>
+      </div>
+      <div class="footer-col">
+        <h5>SuperFamily</h5>
+        <a>À propos</a>
+        <a>Blog</a>
+        <a>Presse</a>
+        <a>Nous contacter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SuperFamily. Tous droits réservés.</span>
+      <div style="display:flex;gap:24px">
+        <a style="color:rgba(255,255,255,0.4);text-decoration:none;cursor:pointer">Confidentialité</a>
+        <a style="color:rgba(255,255,255,0.4);text-decoration:none;cursor:pointer">Conditions</a>
+        <a style="color:rgba(255,255,255,0.4);text-decoration:none;cursor:pointer">Cookies</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== SEARCH VIEW ===== -->
+<div id="view-search" class="view">
+  <div class="search-section">
+    <div class="section-label">Recherche</div>
+    <div class="section-title" style="color:white">Trouvez l'éducateur<br>idéal pour votre famille</div>
+    <div class="search-bar">
+      <div class="search-field">
+        <span class="search-icon">📍</span>
+        <input class="search-input" placeholder="Ville, quartier ou code postal…">
+      </div>
+      <div class="search-field">
+        <span class="search-icon">🎯</span>
+        <input class="search-input" placeholder="Type de service…">
+      </div>
+      <div class="search-field">
+        <span class="search-icon">📅</span>
+        <input class="search-input" placeholder="Date et heure…" type="date">
+      </div>
+      <button class="search-btn">Rechercher</button>
+    </div>
+    <div class="filter-chips">
+      <div class="chip active" onclick="toggleChip(this)">Tous</div>
+      <div class="chip" onclick="toggleChip(this)">🍼 Nourrissons</div>
+      <div class="chip" onclick="toggleChip(this)">👶 0-3 ans</div>
+      <div class="chip" onclick="toggleChip(this)">🧒 3-6 ans</div>
+      <div class="chip" onclick="toggleChip(this)">👦 6-12 ans</div>
+      <div class="chip" onclick="toggleChip(this)">♿ Besoins spéciaux</div>
+      <div class="chip" onclick="toggleChip(this)">🌙 Garde de nuit</div>
+      <div class="chip" onclick="toggleChip(this)">📚 Aide aux devoirs</div>
+    </div>
+  </div>
+
+  <section style="padding-top:40px">
+    <div class="educators-header">
+      <div>
+        <div class="section-title" style="font-size:32px;margin-bottom:8px">Éducateurs disponibles</div>
+        <div style="color:var(--warm-gray);font-size:14px">48 résultats · Triés par compatibilité</div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <span style="font-size:14px;color:var(--warm-gray)">Trier par :</span>
+        <select style="padding:10px 16px;border-radius:100px;border:1.5px solid var(--light-border);font-family:'DM Sans',sans-serif;background:white;cursor:pointer">
+          <option>Meilleure correspondance</option>
+          <option>Note la plus haute</option>
+          <option>Prix croissant</option>
+          <option>Proximité</option>
+        </select>
+      </div>
+    </div>
+    <div class="educators-grid">
+      <!-- Card 1 -->
+      <div class="educator-card" onclick="showView('profile')">
+        <div class="card-header-bg terracotta">
+          <div class="card-avatar-large">👩‍🏫</div>
+        </div>
+        <div class="card-body">
+          <div class="name">Sophie Marchand</div>
+          <div class="location">📍 Plateau-Mont-Royal · 3.2km</div>
+          <div class="bio">Éducatrice diplômée avec 8 ans d'expérience auprès des enfants de 0 à 6 ans. Certifiée en premiers secours.</div>
+          <div class="card-tags">
+            <span class="tag">Petite enfance</span>
+            <span class="tag">Bilingue</span>
+            <span class="tag">Premiers secours</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">4.9 (142 avis)</span>
+            </div>
+            <div class="card-rate">18$ <span>/ heure</span></div>
+          </div>
+          <button class="btn-book">Voir le profil & Réserver</button>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="educator-card" onclick="showView('profile')">
+        <div class="card-header-bg sage">
+          <div class="card-avatar-large">👨‍🎨</div>
+        </div>
+        <div class="card-body">
+          <div class="name">Marc Lavoie</div>
+          <div class="location">📍 Rosemont · 1.8km</div>
+          <div class="bio">Éducateur spécialisé en activités créatives et sportives. Passionné par le développement de l'enfant par le jeu.</div>
+          <div class="card-tags">
+            <span class="tag">Activités créatives</span>
+            <span class="tag">Sport</span>
+            <span class="tag">3-12 ans</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-rating">
+              <span class="stars">★★★★☆</span>
+              <span class="rating-text">4.7 (89 avis)</span>
+            </div>
+            <div class="card-rate">22$ <span>/ heure</span></div>
+          </div>
+          <button class="btn-book">Voir le profil & Réserver</button>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="educator-card" onclick="showView('profile')">
+        <div class="card-header-bg gold">
+          <div class="card-avatar-large">👩‍⚕️</div>
+        </div>
+        <div class="card-body">
+          <div class="name">Amina Kouyaté</div>
+          <div class="location">📍 Outremont · 4.1km</div>
+          <div class="bio">Puéricultrice de formation, spécialisée dans la garde de nourrissons et enfants avec besoins particuliers.</div>
+          <div class="card-tags">
+            <span class="tag">Nourrissons</span>
+            <span class="tag">Besoins spéciaux</span>
+            <span class="tag">Tri-lingue</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-rating">
+              <span class="stars">★★★★★</span>
+              <span class="rating-text">5.0 (203 avis)</span>
+            </div>
+            <div class="card-rate">30$ <span>/ heure</span></div>
+          </div>
+          <button class="btn-book">Voir le profil & Réserver</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== PROFILE VIEW ===== -->
+<div id="view-profile" class="view">
+  <div class="profile-view">
+    <button onclick="showView('search')" style="background:none;border:none;cursor:pointer;color:var(--warm-gray);font-size:14px;margin-bottom:24px;display:flex;align-items:center;gap:8px;font-family:'DM Sans',sans-serif;">← Retour aux résultats</button>
+    <div class="profile-hero">
+      <div class="profile-ava-large">👩‍🏫</div>
+      <div style="flex:1">
+        <div class="profile-details">
+          <div class="name">Sophie Marchand</div>
+          <div class="title">Éducatrice certifiée · Petite enfance</div>
+          <div class="profile-meta">
+            <div class="meta-item">📍 Plateau-Mont-Royal, Montréal</div>
+            <div class="meta-item">⭐ 4.9 (142 avis)</div>
+            <div class="meta-item">✅ Identité vérifiée</div>
+            <div class="meta-item">🕐 Répond en moins d'1h</div>
+          </div>
+          <div class="card-tags" style="margin-bottom:0">
+            <span class="tag">Petite enfance</span>
+            <span class="tag">Bilingue FR/EN</span>
+            <span class="tag">Premiers secours</span>
+            <span class="tag">0-6 ans</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:var(--terracotta)">18$</div>
+        <div style="color:var(--warm-gray);font-size:14px;margin-bottom:24px">par heure</div>
+        <div class="profile-actions">
+          <button class="btn-outline" onclick="showView('messaging')">💬 Contacter</button>
+          <button class="btn-primary" style="padding:12px 28px;font-size:14px;border-radius:100px" onclick="openModal('booking')">📅 Réserver</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="panel">
+        <h3>À propos</h3>
+        <p style="font-size:14px;color:var(--warm-gray);line-height:1.8">Éducatrice diplômée de l'UQAM avec 8 ans d'expérience auprès des enfants de 0 à 6 ans. Certifiée en premiers secours pédiatriques et formation continue en développement de l'enfant. Bilingue français/anglais. Je propose un environnement stimulant, bienveillant et sécurisé pour les tout-petits.</p>
+        <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:var(--cream);border-radius:16px;padding:20px;text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700">8</div>
+            <div style="font-size:12px;color:var(--warm-gray)">Années d'expérience</div>
+          </div>
+          <div style="background:var(--cream);border-radius:16px;padding:20px;text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700">142</div>
+            <div style="font-size:12px;color:var(--warm-gray)">Familles accompagnées</div>
+          </div>
+          <div style="background:var(--cream);border-radius:16px;padding:20px;text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700">98%</div>
+            <div style="font-size:12px;color:var(--warm-gray)">Taux de complétion</div>
+          </div>
+          <div style="background:var(--cream);border-radius:16px;padding:20px;text-align:center">
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700">&lt;1h</div>
+            <div style="font-size:12px;color:var(--warm-gray)">Temps de réponse</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Avis récents</h3>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <div style="padding-bottom:16px;border-bottom:1px solid var(--cream)">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👩</div>
+              <div>
+                <div style="font-weight:600;font-size:14px">Marie-Ève T.</div>
+                <div style="color:var(--gold);font-size:12px">★★★★★ · Il y a 2 jours</div>
+              </div>
+            </div>
+            <p style="font-size:14px;color:var(--warm-gray);line-height:1.6">Sophie est extraordinaire avec notre fils de 3 ans. Patiente, créative et professionnelle. Je recommande chaudement!</p>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👨</div>
+              <div>
+                <div style="font-weight:600;font-size:14px">François D.</div>
+                <div style="color:var(--gold);font-size:12px">★★★★★ · Il y a 1 semaine</div>
+              </div>
+            </div>
+            <p style="font-size:14px;color:var(--warm-gray);line-height:1.6">Très ponctuelle et nos jumeaux l'adorent. Le cadre est stimulant et on reçoit un compte-rendu de la journée. Top!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== EDUCATORS (DASHBOARD) VIEW ===== -->
+<div id="view-educators" class="view">
+  <div class="dashboard">
+    <div class="dashboard-header">
+      <div>
+        <div style="font-size:13px;color:var(--warm-gray);margin-bottom:4px">Bonjour Sophie 👋</div>
+        <h2>Tableau de bord éducateur</h2>
+      </div>
+      <button class="btn-primary" onclick="openModal('availability')">+ Ajouter disponibilité</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card c1">
+        <div class="stat-card-icon">💰</div>
+        <div class="stat-card-value">1 248$</div>
+        <div class="stat-card-label">Revenus ce mois</div>
+        <div class="stat-card-change">↑ +18% vs mois dernier</div>
+      </div>
+      <div class="stat-card c2">
+        <div class="stat-card-icon">📅</div>
+        <div class="stat-card-value">24</div>
+        <div class="stat-card-label">Prestations complétées</div>
+        <div class="stat-card-change">↑ +4 cette semaine</div>
+      </div>
+      <div class="stat-card c3">
+        <div class="stat-card-icon">⭐</div>
+        <div class="stat-card-value">4.9</div>
+        <div class="stat-card-label">Note moyenne</div>
+        <div class="stat-card-change">↑ En hausse</div>
+      </div>
+      <div class="stat-card c4">
+        <div class="stat-card-icon">⚡</div>
+        <div class="stat-card-value">98%</div>
+        <div class="stat-card-label">Taux de réponse</div>
+        <div class="stat-card-change">✓ Excellent</div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="panel">
+        <h3>Réservations à venir <a onclick="showView('messaging')">Voir tout →</a></h3>
+        <div class="booking-item">
+          <div class="booking-ava" style="background:#E8F5EE">👩</div>
+          <div class="booking-info">
+            <div class="booking-name">Famille Tremblay · 2 enfants</div>
+            <div class="booking-time">Demain · 8h00 → 17h00 · 9h</div>
+          </div>
+          <span class="booking-status status-confirmed">Confirmé</span>
+        </div>
+        <div class="booking-item">
+          <div class="booking-ava" style="background:#E0F4F2">👨</div>
+          <div class="booking-info">
+            <div class="booking-name">Famille Bergeron · 1 enfant</div>
+            <div class="booking-time">Vendredi · 14h00 → 19h00 · 5h</div>
+          </div>
+          <span class="booking-status status-pending">En attente</span>
+        </div>
+        <div class="booking-item">
+          <div class="booking-ava" style="background:#EAF5EB">👩</div>
+          <div class="booking-info">
+            <div class="booking-name">Famille Côté · 3 enfants</div>
+            <div class="booking-time">Samedi · 9h00 → 13h00 · 4h</div>
+          </div>
+          <span class="booking-status status-confirmed">Confirmé</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Revenus par semaine</h3>
+        <div class="revenue-bar">
+          <span class="bar-label">Semaine 1</span>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+          <span class="bar-value">312$</span>
+        </div>
+        <div class="revenue-bar">
+          <span class="bar-label">Semaine 2</span>
+          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+          <span class="bar-value">384$</span>
+        </div>
+        <div class="revenue-bar">
+          <span class="bar-label">Semaine 3</span>
+          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
+          <span class="bar-value">264$</span>
+        </div>
+        <div class="revenue-bar">
+          <span class="bar-label">Semaine 4</span>
+          <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+          <span class="bar-value">288$</span>
+        </div>
+        <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--light-border);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:14px;color:var(--warm-gray)">Total ce mois (60%)</span>
+          <span style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--terracotta)">1 248$</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:40px">
+      <h3>Mon score de matching <a>Comment améliorer mon score ?</a></h3>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:8px">
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--sage)">4.9</div>
+          <div style="font-size:12px;color:var(--warm-gray);margin-top:4px">Note moyenne</div>
+          <div style="height:4px;background:var(--cream);border-radius:100px;margin-top:8px"><div style="width:98%;height:100%;background:var(--sage);border-radius:100px"></div></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--sage)">98%</div>
+          <div style="font-size:12px;color:var(--warm-gray);margin-top:4px">Taux de réponse</div>
+          <div style="height:4px;background:var(--cream);border-radius:100px;margin-top:8px"><div style="width:98%;height:100%;background:var(--sage);border-radius:100px"></div></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--gold)">94%</div>
+          <div style="font-size:12px;color:var(--warm-gray);margin-top:4px">Complétion</div>
+          <div style="height:4px;background:var(--cream);border-radius:100px;margin-top:8px"><div style="width:94%;height:100%;background:var(--gold);border-radius:100px"></div></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--sage)">Actif</div>
+          <div style="font-size:12px;color:var(--warm-gray);margin-top:4px">Activité récente</div>
+          <div style="height:4px;background:var(--cream);border-radius:100px;margin-top:8px"><div style="width:100%;height:100%;background:var(--sage);border-radius:100px"></div></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--terracotta)">96</div>
+          <div style="font-size:12px;color:var(--warm-gray);margin-top:4px">Score global</div>
+          <div style="height:4px;background:var(--cream);border-radius:100px;margin-top:8px"><div style="width:96%;height:100%;background:var(--terracotta);border-radius:100px"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MESSAGING VIEW ===== -->
+<div id="view-messaging" class="view" style="padding-top:76px">
+  <div class="messaging">
+    <div class="chat-list">
+      <div class="chat-list-header">Messages</div>
+      <div class="chat-item active">
+        <div class="chat-ava">👩</div>
+        <div class="chat-meta">
+          <div class="chat-name">Famille Tremblay</div>
+          <div class="chat-preview">Parfait, on se retrouve demain à 8h !</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div class="chat-time">14h32</div>
+        </div>
+      </div>
+      <div class="chat-item">
+        <div class="chat-ava">👨</div>
+        <div class="chat-meta">
+          <div class="chat-name">Famille Bergeron</div>
+          <div class="chat-preview">Bonjour, est-ce que vous êtes disponible vendredi soir ?</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div class="chat-time">Hier</div>
+          <div class="chat-unread">2</div>
+        </div>
+      </div>
+      <div class="chat-item">
+        <div class="chat-ava">👧</div>
+        <div class="chat-meta">
+          <div class="chat-name">Famille Côté</div>
+          <div class="chat-preview">Merci pour votre beau travail !</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+          <div class="chat-time">Lundi</div>
+        </div>
+      </div>
+    </div>
+    <div class="chat-window">
+      <div class="chat-header">
+        <div class="chat-ava" style="width:48px;height:48px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:22px">👩</div>
+        <div>
+          <div class="name">Famille Tremblay</div>
+          <div class="status"><span class="online-dot"></span>En ligne</div>
+        </div>
+        <div style="margin-left:auto;display:flex;gap:12px">
+          <button onclick="openModal('booking')" style="background:var(--terracotta);color:white;border:none;padding:10px 20px;border-radius:100px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600">📅 Réserver</button>
+        </div>
+      </div>
+      <div class="chat-messages">
+        <div class="message received">
+          <div class="message-bubble">Bonjour Sophie ! Je cherche quelqu'un pour garder mes deux enfants demain de 8h à 17h. Est-ce que vous êtes disponible ?</div>
+          <div class="message-time">14h15</div>
+        </div>
+        <div class="message sent">
+          <div class="message-bubble">Bonjour ! Oui, je suis disponible demain. Quel est l'âge de vos enfants ?</div>
+          <div class="message-time">14h22</div>
+        </div>
+        <div class="message received">
+          <div class="message-bubble">Ils ont 3 et 6 ans. Le plus jeune a besoin d'une sieste l'après-midi. Est-ce que ça vous convient ?</div>
+          <div class="message-time">14h25</div>
+        </div>
+        <div class="message sent">
+          <div class="message-bubble">Bien sûr, pas de problème ! J'ai l'habitude des routines de sieste. Vous pouvez faire la réservation via la plateforme pour 18$/h × 9h = 162$.</div>
+          <div class="message-time">14h28</div>
+        </div>
+        <div class="message received">
+          <div class="message-bubble">Parfait, on se retrouve demain à 8h ! Je fais la réservation de suite.</div>
+          <div class="message-time">14h32</div>
+        </div>
+      </div>
+      <div class="chat-input-bar">
+        <input class="chat-input" placeholder="Écrivez votre message…" id="chat-input-field">
+        <button class="send-btn" onclick="sendMessage()">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN VIEW ===== -->
+<div id="view-admin" class="view" style="padding-top:76px">
+  <div class="admin-sidebar">
+    <div class="sidebar-nav">
+      <a class="active" onclick="adminTab('users')"><span class="icon">👥</span> Utilisateurs</a>
+      <a onclick="adminTab('bookings')"><span class="icon">📅</span> Réservations</a>
+      <a onclick="adminTab('transactions')"><span class="icon">💳</span> Transactions</a>
+      <a onclick="adminTab('analytics')"><span class="icon">📊</span> Analytiques</a>
+      <a><span class="icon">⚙️</span> Paramètres</a>
+    </div>
+  </div>
+  <div class="admin-main">
+    <div id="admin-users">
+      <div class="dashboard-header">
+        <h2>Gestion des utilisateurs</h2>
+        <div style="display:flex;gap:12px">
+          <input style="padding:10px 18px;border-radius:100px;border:1.5px solid var(--light-border);font-family:'DM Sans',sans-serif;outline:none" placeholder="🔍 Rechercher…">
+          <button class="btn-primary">+ Ajouter</button>
+        </div>
+      </div>
+      <div class="stats-grid" style="margin-bottom:32px">
+        <div class="stat-card c1"><div class="stat-card-icon">👨‍👩‍👧</div><div class="stat-card-value">1 248</div><div class="stat-card-label">Parents actifs</div></div>
+        <div class="stat-card c2"><div class="stat-card-icon">👩‍🏫</div><div class="stat-card-value">856</div><div class="stat-card-label">Éducateurs inscrits</div></div>
+        <div class="stat-card c3"><div class="stat-card-icon">✅</div><div class="stat-card-value">643</div><div class="stat-card-label">Éducateurs vérifiés</div></div>
+        <div class="stat-card c4"><div class="stat-card-icon">⏳</div><div class="stat-card-value">23</div><div class="stat-card-label">En attente de validation</div></div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Utilisateur</th>
+            <th>Type</th>
+            <th>Inscription</th>
+            <th>Activité</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👩‍🏫</div><div><div style="font-weight:600">Sophie Marchand</div><div style="font-size:12px;color:var(--warm-gray)">sophie@email.com</div></div></div></td>
+            <td><span class="badge badge-active">Éducatrice</span></td>
+            <td>15 jan. 2024</td>
+            <td>Aujourd'hui</td>
+            <td><span class="badge badge-active">● Actif</span></td>
+            <td><button style="background:none;border:1px solid var(--light-border);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px">Voir</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👩</div><div><div style="font-weight:600">Marie-Ève Tremblay</div><div style="font-size:12px;color:var(--warm-gray)">marieve@email.com</div></div></div></td>
+            <td><span class="badge" style="background:#E3F0FF;color:#00897B">Parent</span></td>
+            <td>3 fév. 2024</td>
+            <td>Hier</td>
+            <td><span class="badge badge-active">● Actif</span></td>
+            <td><button style="background:none;border:1px solid var(--light-border);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px">Voir</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👨</div><div><div style="font-weight:600">Marc Lavoie</div><div style="font-size:12px;color:var(--warm-gray)">marc@email.com</div></div></div></td>
+            <td><span class="badge badge-active">Éducateur</span></td>
+            <td>20 jan. 2024</td>
+            <td>Il y a 2j</td>
+            <td><span class="badge badge-pending">● En attente</span></td>
+            <td><button style="background:none;border:1px solid var(--light-border);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px">Voir</button></td>
+          </tr>
+          <tr>
+            <td><div style="display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:16px">👩‍⚕️</div><div><div style="font-weight:600">Amina Kouyaté</div><div style="font-size:12px;color:var(--warm-gray)">amina@email.com</div></div></div></td>
+            <td><span class="badge badge-active">Éducatrice</span></td>
+            <td>8 jan. 2024</td>
+            <td>Aujourd'hui</td>
+            <td><span class="badge badge-active">● Actif</span></td>
+            <td><button style="background:none;border:1px solid var(--light-border);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px">Voir</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="admin-bookings" style="display:none">
+      <div class="dashboard-header"><h2>Gestion des réservations</h2></div>
+      <table class="admin-table">
+        <thead><tr><th>ID</th><th>Parent</th><th>Éducateur</th><th>Date</th><th>Montant total</th><th>Commission (40%)</th><th>Statut</th></tr></thead>
+        <tbody>
+          <tr><td style="font-weight:600">#4821</td><td>Famille Tremblay</td><td>Sophie M.</td><td>Demain · 8h-17h</td><td>162$</td><td style="color:var(--terracotta);font-weight:700">64,80$</td><td><span class="badge badge-active">Confirmé</span></td></tr>
+          <tr><td style="font-weight:600">#4820</td><td>Famille Bergeron</td><td>Marc L.</td><td>Vendredi · 14h-19h</td><td>110$</td><td style="color:var(--terracotta);font-weight:700">44$</td><td><span class="badge badge-pending">En attente</span></td></tr>
+          <tr><td style="font-weight:600">#4819</td><td>Famille Côté</td><td>Amina K.</td><td>Hier · 9h-18h</td><td>270$</td><td style="color:var(--terracotta);font-weight:700">108$</td><td><span class="badge" style="background:#E8F5EE;color:var(--sage)">Complété</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="admin-transactions" style="display:none">
+      <div class="dashboard-header"><h2>Transactions & Revenus</h2></div>
+      <div class="stats-grid" style="margin-bottom:32px">
+        <div class="stat-card c1"><div class="stat-card-icon">💰</div><div class="stat-card-value">18 420$</div><div class="stat-card-label">Volume total (mois)</div></div>
+        <div class="stat-card c2"><div class="stat-card-icon">🏛️</div><div class="stat-card-value">7 368$</div><div class="stat-card-label">Commission SuperFamily (40%)</div></div>
+        <div class="stat-card c3"><div class="stat-card-icon">👩‍🏫</div><div class="stat-card-value">11 052$</div><div class="stat-card-label">Reversé aux éducateurs (60%)</div></div>
+        <div class="stat-card c4"><div class="stat-card-icon">📈</div><div class="stat-card-value">+24%</div><div class="stat-card-label">Croissance mensuelle</div></div>
+      </div>
+    </div>
+
+    <div id="admin-analytics" style="display:none">
+      <div class="dashboard-header"><h2>Analytiques</h2></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div class="panel">
+          <h3>Croissance utilisateurs</h3>
+          <div style="margin-top:16px">
+            <div class="revenue-bar"><span class="bar-label">Janv.</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-value">320</span></div>
+            <div class="revenue-bar"><span class="bar-label">Févr.</span><div class="bar-track"><div class="bar-fill" style="width:55%"></div></div><span class="bar-value">440</span></div>
+            <div class="revenue-bar"><span class="bar-label">Mars</span><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div><span class="bar-value">600</span></div>
+            <div class="revenue-bar"><span class="bar-label">Avr.</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-value">720</span></div>
+            <div class="revenue-bar"><span class="bar-label">Mai</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">856</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Top éducateurs</h3>
+          <div style="display:flex;flex-direction:column;gap:16px;margin-top:8px">
+            <div style="display:flex;align-items:center;gap:14px"><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);width:24px">#1</div><div style="font-size:18px">👩‍⚕️</div><div style="flex:1"><div style="font-weight:600;font-size:14px">Amina Kouyaté</div><div style="font-size:12px;color:var(--warm-gray)">5.0 ★ · 203 avis</div></div><div style="font-weight:700;color:var(--terracotta)">2 160$/mois</div></div>
+            <div style="display:flex;align-items:center;gap:14px"><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--warm-gray);width:24px">#2</div><div style="font-size:18px">👩‍🏫</div><div style="flex:1"><div style="font-weight:600;font-size:14px">Sophie Marchand</div><div style="font-size:12px;color:var(--warm-gray)">4.9 ★ · 142 avis</div></div><div style="font-weight:700;color:var(--terracotta)">1 248$/mois</div></div>
+            <div style="display:flex;align-items:center;gap:14px"><div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dusty-rose);width:24px">#3</div><div style="font-size:18px">👨‍🎨</div><div style="flex:1"><div style="font-weight:600;font-size:14px">Marc Lavoie</div><div style="font-size:12px;color:var(--warm-gray)">4.7 ★ · 89 avis</div></div><div style="font-weight:700;color:var(--terracotta)">876$/mois</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<!-- Login/Signup Modal -->
+<div class="modal-overlay" id="modal-login" onclick="closeModalIfBg(event, 'modal-login')">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+    <h3>Bon retour !</h3>
+    <p>Connectez-vous à votre espace SuperFamily</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="this.parentElement.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Parent</button>
+      <button class="modal-tab" onclick="this.parentElement.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Éducateur</button>
+      <button class="modal-tab" onclick="this.parentElement.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Administrateur</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Adresse e-mail</label>
+      <input class="form-input" type="email" placeholder="votre@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mot de passe</label>
+      <input class="form-input" type="password" placeholder="••••••••">
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;border-radius:14px;font-size:15px;margin-top:8px" onclick="closeModal('modal-login');showToast('Connexion réussie ! Bienvenue 👋')">Se connecter</button>
+    <div class="divider"><span>ou</span></div>
+    <div style="text-align:center;font-size:14px;color:var(--warm-gray)">Pas encore de compte ? <a style="color:var(--terracotta);cursor:pointer;font-weight:600" onclick="closeModal('modal-login');openModal('signup')">Créer un compte</a></div>
+  </div>
+</div>
+
+<!-- Signup Modal -->
+<div class="modal-overlay" id="modal-signup" onclick="closeModalIfBg(event, 'modal-signup')">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('modal-signup')">✕</button>
+    <h3>Rejoignez SuperFamily</h3>
+    <p>Créez votre compte en moins de 2 minutes</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="this.parentElement.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Je suis parent</button>
+      <button class="modal-tab" onclick="this.parentElement.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));this.classList.add('active')">Je suis éducateur</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" placeholder="Marie"></div>
+      <div class="form-group"><label class="form-label">Nom</label><input class="form-input" placeholder="Tremblay"></div>
+    </div>
+    <div class="form-group"><label class="form-label">E-mail</label><input class="form-input" type="email" placeholder="votre@email.com"></div>
+    <div class="form-group"><label class="form-label">Mot de passe</label><input class="form-input" type="password" placeholder="Minimum 8 caractères"></div>
+    <div class="form-group"><label class="form-label">Ville</label><input class="form-input" placeholder="Montréal"></div>
+    <button class="btn-primary" style="width:100%;padding:16px;border-radius:14px;font-size:15px;margin-top:8px" onclick="closeModal('modal-signup');showToast('Compte créé avec succès ! Bienvenue 🎉')">Créer mon compte</button>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="modal-booking" onclick="closeModalIfBg(event, 'modal-booking')">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('modal-booking')">✕</button>
+    <h3>Réserver Sophie M.</h3>
+    <p>Complétez les détails de votre réservation</p>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date"></div>
+      <div class="form-group"><label class="form-label">Nombre d'enfants</label><input class="form-input" type="number" placeholder="2" min="1" max="5"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Heure de début</label><input class="form-input" type="time" value="08:00"></div>
+      <div class="form-group"><label class="form-label">Heure de fin</label><input class="form-input" type="time" value="17:00"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Notes particulières</label><input class="form-input" placeholder="Allergies, habitudes, besoins spéciaux…"></div>
+    <div style="background:var(--cream);border-radius:16px;padding:20px;margin:20px 0">
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px;color:var(--warm-gray)"><span>18$/h × 9h</span><span>162$</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px;color:var(--warm-gray)"><span>Frais de service</span><span>5$</span></div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;padding-top:10px;border-top:1px solid var(--light-border)"><span>Total</span><span style="color:var(--terracotta)">167$</span></div>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;border-radius:14px;font-size:15px" onclick="closeModal('modal-booking');showToast('Réservation confirmée ! 🎉 Vous recevrez une confirmation par email.')">Confirmer et payer</button>
+  </div>
+</div>
+
+<!-- Availability Modal -->
+<div class="modal-overlay" id="modal-availability" onclick="closeModalIfBg(event, 'modal-availability')">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeModal('modal-availability')">✕</button>
+    <h3>Ajouter une disponibilité</h3>
+    <p>Indiquez vos plages horaires disponibles</p>
+    <div class="form-group"><label class="form-label">Date</label><input class="form-input" type="date"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Début</label><input class="form-input" type="time" value="08:00"></div>
+      <div class="form-group"><label class="form-label">Fin</label><input class="form-input" type="time" value="18:00"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Type de service</label>
+      <select class="form-input">
+        <option>Garde à domicile</option>
+        <option>Garde en déplacement</option>
+        <option>Activités créatives</option>
+        <option>Aide aux devoirs</option>
+      </select>
+    </div>
+    <button class="btn-primary" style="width:100%;padding:16px;border-radius:14px;font-size:15px" onclick="closeModal('modal-availability');showToast('Disponibilité ajoutée ✓')">Enregistrer</button>
+  </div>
+</div>
+
+<!-- ===== ONBOARDING ÉDUCATEUR VIEW ===== -->
+<div id="view-onboarding" class="view">
+  <div class="onboarding-wrap">
+
+    <!-- Sidebar étapes -->
+    <div class="onboarding-sidebar">
+      <div class="ob-logo">Super<span>Family</span></div>
+      <div class="ob-steps">
+        <div class="ob-step active" id="sidebar-step-1" onclick="goToStep(1)">
+          <div class="ob-step-num">1</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 1</div>
+            <div class="ob-step-title">Profil personnel</div>
+          </div>
+        </div>
+        <div class="ob-step" id="sidebar-step-2" onclick="goToStep(2)">
+          <div class="ob-step-num">2</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 2</div>
+            <div class="ob-step-title">Vérification d'identité</div>
+          </div>
+        </div>
+        <div class="ob-step" id="sidebar-step-3" onclick="goToStep(3)">
+          <div class="ob-step-num">3</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 3</div>
+            <div class="ob-step-title">Diplômes & certifications</div>
+          </div>
+        </div>
+        <div class="ob-step" id="sidebar-step-4" onclick="goToStep(4)">
+          <div class="ob-step-num">4</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 4</div>
+            <div class="ob-step-title">Services & disponibilités</div>
+          </div>
+        </div>
+        <div class="ob-step" id="sidebar-step-5" onclick="goToStep(5)">
+          <div class="ob-step-num">5</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 5</div>
+            <div class="ob-step-title">Tarifs & paiement</div>
+          </div>
+        </div>
+        <div class="ob-step" id="sidebar-step-6" onclick="goToStep(6)">
+          <div class="ob-step-num">6</div>
+          <div class="ob-step-info">
+            <div class="ob-step-label">Étape 6</div>
+            <div class="ob-step-title">Profil prêt !</div>
+          </div>
+        </div>
+      </div>
+      <div class="ob-progress-bar">
+        <div class="ob-progress-label">
+          <span>Progression</span>
+          <span id="ob-progress-pct">17%</span>
+        </div>
+        <div class="ob-track">
+          <div class="ob-fill" id="ob-fill" style="width:17%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="ob-main">
+
+      <!-- ÉTAPE 1 — Profil personnel -->
+      <div class="ob-page active" id="ob-page-1">
+        <div class="ob-header">
+          <div class="ob-step-badge">✦ Étape 1 sur 6</div>
+          <div class="ob-title">Créez votre profil<br>professionnel</div>
+          <div class="ob-sub">Ces informations seront visibles par les familles. Soignez votre présentation pour attirer plus de demandes.</div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">📸</div>
+            Photo de profil
+          </div>
+          <div style="text-align:center">
+            <div class="photo-upload-zone" id="photo-zone" onclick="simulatePhotoUpload()">
+              <input type="file" accept="image/*" style="display:none">
+              <div class="photo-icon" id="photo-icon">📷</div>
+              <div style="font-size:12px;line-height:1.4">Cliquez pour<br>ajouter votre photo</div>
+            </div>
+            <div style="font-size:12px;color:var(--warm-gray)">JPG ou PNG · Max 5 Mo · Fond neutre recommandé</div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">👤</div>
+            Informations personnelles
+          </div>
+          <div class="form-row" style="margin-bottom:20px">
+            <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" value="Sophie" placeholder="Prénom"></div>
+            <div class="form-group"><label class="form-label">Nom</label><input class="form-input" value="Marchand" placeholder="Nom de famille"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:20px">
+            <label class="form-label">Titre professionnel</label>
+            <input class="form-input" value="Éducatrice certifiée · Petite enfance" placeholder="ex: Éducatrice certifiée, Garde d'enfants…">
+          </div>
+          <div class="form-row" style="margin-bottom:20px">
+            <div class="form-group"><label class="form-label">Date de naissance</label><input class="form-input" type="date" value="1992-06-14"></div>
+            <div class="form-group"><label class="form-label">Téléphone</label><input class="form-input" value="514-555-0123" placeholder="514-555-0000"></div>
+          </div>
+          <div class="form-group" style="margin-bottom:20px">
+            <label class="form-label">Adresse</label>
+            <input class="form-input" value="1248 Rue Saint-Denis, Montréal, QC" placeholder="Rue, ville, province">
+          </div>
+          <div class="form-group">
+            <label class="form-label">À propos de moi <span style="color:var(--warm-gray);font-weight:400">(min. 100 caractères)</span></label>
+            <textarea class="form-input" rows="4" style="resize:vertical" placeholder="Décrivez votre expérience, votre approche avec les enfants, vos passions…">Éducatrice diplômée de l'UQAM avec 8 ans d'expérience auprès des enfants de 0 à 6 ans. Certifiée en premiers secours pédiatriques. Bilingue français/anglais. Je propose un environnement stimulant, bienveillant et sécurisé pour les tout-petits.</textarea>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🌍</div>
+            Langues parlées
+          </div>
+          <div class="age-chips">
+            <div class="age-chip selected">🇫🇷 Français</div>
+            <div class="age-chip selected">🇬🇧 Anglais</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">🇪🇸 Espagnol</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">🇦🇷 Arabe</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">🇨🇳 Mandarin</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">🇵🇹 Portugais</div>
+          </div>
+        </div>
+
+        <div class="ob-nav">
+          <button class="btn-prev" onclick="showView('home')" style="border-color:transparent;color:var(--warm-gray)">← Retour à l'accueil</button>
+          <button class="btn-next" onclick="nextStep(1)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 2 — Vérification identité -->
+      <div class="ob-page" id="ob-page-2">
+        <div class="ob-header">
+          <div class="ob-step-badge">🔒 Étape 2 sur 6</div>
+          <div class="ob-title">Vérification<br>d'identité</div>
+          <div class="ob-sub">Pour garantir la sécurité des familles, SuperFamily vérifie l'identité de tous les éducateurs. Vos documents sont cryptés et sécurisés.</div>
+        </div>
+
+        <div class="verif-banner pending">
+          <div class="verif-banner-icon">⏳</div>
+          <div>
+            <div class="verif-banner-title">Vérification en attente</div>
+            <div class="verif-banner-sub">Téléversez vos documents ci-dessous. La vérification prend généralement 24-48h ouvrables.</div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🪪</div>
+            Pièce d'identité officielle
+          </div>
+          <div style="margin-bottom:12px;font-size:13px;color:var(--warm-gray)">Passeport, carte d'identité, ou permis de conduire. Assurez-vous que tous les 4 coins sont visibles et que le texte est lisible.</div>
+          <div class="upload-grid">
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--charcoal)">Recto</div>
+              <div class="upload-zone" id="id-recto" onclick="simulateUpload('id-recto', 'passeport_recto.jpg')">
+                <input type="file" accept="image/*,.pdf">
+                <div class="upload-icon">🪪</div>
+                <div class="upload-title">Face avant</div>
+                <div class="upload-sub">JPG, PNG ou PDF · Max 10 Mo</div>
+                <div class="upload-success">✅ <span>Fichier chargé</span></div>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:600;margin-bottom:10px;color:var(--charcoal)">Verso</div>
+              <div class="upload-zone" id="id-verso" onclick="simulateUpload('id-verso', 'passeport_verso.jpg')">
+                <input type="file" accept="image/*,.pdf">
+                <div class="upload-icon">🔄</div>
+                <div class="upload-title">Face arrière</div>
+                <div class="upload-sub">JPG, PNG ou PDF · Max 10 Mo</div>
+                <div class="upload-success">✅ <span>Fichier chargé</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🤳</div>
+            Selfie de vérification
+          </div>
+          <div style="margin-bottom:16px;font-size:13px;color:var(--warm-gray)">Prenez une photo de vous en tenant votre pièce d'identité à côté de votre visage. Les deux doivent être clairement visibles.</div>
+          <div class="upload-zone" id="selfie-zone" onclick="simulateUpload('selfie-zone', 'selfie_verification.jpg')" style="max-width:320px">
+            <input type="file" accept="image/*">
+            <div class="upload-icon">🤳</div>
+            <div class="upload-title">Selfie avec pièce d'identité</div>
+            <div class="upload-sub">Assurez-vous que votre visage et<br>votre document sont bien lisibles</div>
+            <div class="upload-success">✅ <span>Selfie chargé</span></div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🔍</div>
+            Vérification des antécédents
+          </div>
+          <div style="font-size:14px;color:var(--warm-gray);line-height:1.7;margin-bottom:20px">
+            SuperFamily effectue une vérification des antécédents judiciaires pour tous les éducateurs. Vous pouvez soumettre votre propre extrait de casier judiciaire ou nous autoriser à en faire la demande en votre nom.
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <label style="display:flex;align-items:flex-start;gap:14px;cursor:pointer;padding:16px;border:2px solid var(--terracotta);border-radius:16px;background:rgba(46,125,82,0.04)">
+              <input type="radio" name="antecedents" checked style="margin-top:3px;accent-color:var(--terracotta)">
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:4px">Je téléverse mon propre extrait de casier judiciaire</div>
+                <div style="font-size:13px;color:var(--warm-gray)">Obtenez votre extrait sur le site de la GRC ou d'une police locale. Délai : immédiat.</div>
+              </div>
+            </label>
+            <label style="display:flex;align-items:flex-start;gap:14px;cursor:pointer;padding:16px;border:2px solid var(--light-border);border-radius:16px">
+              <input type="radio" name="antecedents" style="margin-top:3px;accent-color:var(--terracotta)">
+              <div>
+                <div style="font-weight:600;font-size:14px;margin-bottom:4px">J'autorise SuperFamily à faire la demande</div>
+                <div style="font-size:13px;color:var(--warm-gray)">Nous faisons la demande en votre nom. Délai : 3-5 jours ouvrables. Frais : inclus.</div>
+              </div>
+            </label>
+          </div>
+          <div style="margin-top:20px">
+            <div style="font-size:13px;font-weight:600;margin-bottom:10px">Téléverser l'extrait (optionnel si vous choisissez l'option 2)</div>
+            <div class="upload-zone" id="casier-zone" onclick="simulateUpload('casier-zone', 'casier_judiciaire.pdf')">
+              <input type="file" accept=".pdf,image/*">
+              <div class="upload-icon">📄</div>
+              <div class="upload-title">Extrait de casier judiciaire</div>
+              <div class="upload-sub">PDF ou image · Max 10 Mo · Doit dater de moins de 6 mois</div>
+              <div class="upload-success">✅ <span>Document chargé</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-section" style="background:rgba(46,125,82,0.04);border:1px solid rgba(46,125,82,0.15)">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div style="font-size:24px">🔐</div>
+            <div>
+              <div style="font-weight:700;font-size:15px;margin-bottom:8px;color:var(--charcoal)">Vos données sont protégées</div>
+              <div style="font-size:13px;color:var(--warm-gray);line-height:1.7">Tous vos documents sont chiffrés avec AES-256 et ne sont accessibles qu'à notre équipe de vérification. Ils ne sont jamais partagés avec les familles ou des tiers. Conformément à la Loi 25 (Québec) et au RGPD.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-nav">
+          <button class="btn-prev" onclick="prevStep(2)">← Retour</button>
+          <button class="btn-next" onclick="nextStep(2)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 3 — Diplômes & certifications -->
+      <div class="ob-page" id="ob-page-3">
+        <div class="ob-header">
+          <div class="ob-step-badge">🎓 Étape 3 sur 6</div>
+          <div class="ob-title">Diplômes &<br>certifications</div>
+          <div class="ob-sub">Plus votre profil est complet, plus les familles vous feront confiance. Les éducateurs certifiés reçoivent 3× plus de demandes.</div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🎓</div>
+            Diplôme principal
+          </div>
+          <div class="form-row" style="margin-bottom:20px">
+            <div class="form-group">
+              <label class="form-label">Niveau d'études</label>
+              <select class="form-input">
+                <option>DEP – Assistance à la personne</option>
+                <option selected>DEC – Éducation à l'enfance</option>
+                <option>BAC – Éducation préscolaire</option>
+                <option>Maîtrise – Sciences de l'éducation</option>
+                <option>Autre formation pertinente</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Établissement</label>
+              <input class="form-input" value="UQAM" placeholder="École, université…">
+            </div>
+          </div>
+          <div class="form-row" style="margin-bottom:20px">
+            <div class="form-group"><label class="form-label">Année d'obtention</label><input class="form-input" type="number" value="2016" min="1990" max="2025"></div>
+            <div class="form-group"><label class="form-label">Moyenne / Mention</label><input class="form-input" value="Distinction" placeholder="ex: 3.8/4.0, Mention Bien…"></div>
+          </div>
+          <div class="upload-zone" id="diplome-zone" onclick="simulateUpload('diplome-zone', 'diplome_DEC.pdf')">
+            <input type="file" accept=".pdf,image/*">
+            <div class="upload-icon">📜</div>
+            <div class="upload-title">Téléverser le diplôme</div>
+            <div class="upload-sub">PDF ou photo du document original</div>
+            <div class="upload-success">✅ <span>Diplôme chargé</span></div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🏅</div>
+            Certifications complémentaires
+          </div>
+          <div style="font-size:13px;color:var(--warm-gray);margin-bottom:20px">Cochez les certifications que vous possédez et téléversez les documents correspondants.</div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="border:2px solid var(--terracotta);border-radius:16px;padding:20px;background:rgba(46,125,82,0.04)">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+                <input type="checkbox" checked style="width:18px;height:18px;accent-color:var(--terracotta)">
+                <div style="font-weight:700;font-size:15px">🚑 Premiers secours pédiatriques</div>
+                <div style="margin-left:auto;font-size:12px;background:rgba(46,125,82,0.1);color:var(--terracotta);padding:4px 12px;border-radius:100px;font-weight:700">Recommandé</div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Organisme</label><input class="form-input" value="Croix-Rouge Canadienne" placeholder="Croix-Rouge, St-Jean…"></div>
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Date d'expiration</label><input class="form-input" type="date" value="2026-03-15"></div>
+              </div>
+              <div class="upload-zone" style="margin-top:16px" id="cert1-zone" onclick="simulateUpload('cert1-zone','premiers_secours.pdf')">
+                <input type="file"><div class="upload-icon" style="font-size:24px">📎</div>
+                <div class="upload-title" style="font-size:14px">Téléverser le certificat</div>
+                <div class="upload-success">✅ <span>Certificat chargé</span></div>
+              </div>
+            </div>
+
+            <div style="border:2px solid var(--light-border);border-radius:16px;padding:20px">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:0" id="cert2-toggle" onclick="toggleCert(2)">
+                <input type="checkbox" id="cert2-cb" style="width:18px;height:18px;accent-color:var(--terracotta)">
+                <div style="font-weight:600;font-size:15px">🧠 Formation en besoins particuliers (TSA, TDAH…)</div>
+              </div>
+              <div id="cert2-fields" style="display:none;margin-top:16px">
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label">Organisme</label><input class="form-input" placeholder="ex: CIUSSS, organisme communautaire…"></div>
+                  <div class="form-group"><label class="form-label">Année</label><input class="form-input" type="number" placeholder="2023"></div>
+                </div>
+                <div class="upload-zone" id="cert2-zone" onclick="simulateUpload('cert2-zone','formation_tsa.pdf')">
+                  <input type="file"><div class="upload-icon" style="font-size:24px">📎</div>
+                  <div class="upload-title" style="font-size:14px">Téléverser le certificat</div>
+                  <div class="upload-success">✅ <span>Certificat chargé</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="border:2px solid var(--light-border);border-radius:16px;padding:20px">
+              <div style="display:flex;align-items:center;gap:14px" id="cert3-toggle" onclick="toggleCert(3)">
+                <input type="checkbox" id="cert3-cb" style="width:18px;height:18px;accent-color:var(--terracotta)">
+                <div style="font-weight:600;font-size:15px">🍼 Formation en soins aux nourrissons</div>
+              </div>
+              <div id="cert3-fields" style="display:none;margin-top:16px">
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label">Organisme</label><input class="form-input" placeholder="ex: CHU Sainte-Justine…"></div>
+                  <div class="form-group"><label class="form-label">Année</label><input class="form-input" type="number" placeholder="2022"></div>
+                </div>
+                <div class="upload-zone" id="cert3-zone" onclick="simulateUpload('cert3-zone','formation_nourrissons.pdf')">
+                  <input type="file"><div class="upload-icon" style="font-size:24px">📎</div>
+                  <div class="upload-title" style="font-size:14px">Téléverser le certificat</div>
+                  <div class="upload-success">✅ <span>Certificat chargé</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="border:2px dashed var(--light-border);border-radius:16px;padding:16px;text-align:center;cursor:pointer;color:var(--warm-gray);font-size:14px">
+              + Ajouter une autre certification
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">💼</div>
+            Expérience professionnelle
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div style="border:1.5px solid var(--light-border);border-radius:16px;padding:20px">
+              <div class="form-row" style="margin-bottom:16px">
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Poste occupé</label><input class="form-input" value="Éducatrice en CPE" placeholder="ex: Éducatrice, gardienne…"></div>
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Employeur</label><input class="form-input" value="CPE Les Petits Soleils" placeholder="Nom de l'entreprise"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Date de début</label><input class="form-input" type="month" value="2016-09"></div>
+                <div class="form-group" style="margin-bottom:0"><label class="form-label">Date de fin</label><input class="form-input" type="month" value="2024-01" placeholder="En cours"></div>
+              </div>
+            </div>
+            <div style="border:2px dashed var(--light-border);border-radius:16px;padding:16px;text-align:center;cursor:pointer;color:var(--warm-gray);font-size:14px">
+              + Ajouter une expérience
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-nav">
+          <button class="btn-prev" onclick="prevStep(3)">← Retour</button>
+          <button class="btn-next" onclick="nextStep(3)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 4 — Services & disponibilités -->
+      <div class="ob-page" id="ob-page-4">
+        <div class="ob-header">
+          <div class="ob-step-badge">📅 Étape 4 sur 6</div>
+          <div class="ob-title">Vos services &<br>disponibilités</div>
+          <div class="ob-sub">Définissez ce que vous offrez et quand vous êtes disponible. Vous pourrez tout modifier à tout moment depuis votre tableau de bord.</div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🎯</div>
+            Types de services offerts
+          </div>
+          <div class="services-grid">
+            <div class="service-card selected" onclick="toggleService(this)">
+              <div class="s-icon">🏠</div>
+              <div class="s-label">Garde à domicile</div>
+              <div class="s-check">✓</div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+              <div class="s-icon">🚗</div>
+              <div class="s-label">Garde & transport</div>
+              <div class="s-check">✓</div>
+            </div>
+            <div class="service-card selected" onclick="toggleService(this)">
+              <div class="s-icon">🎨</div>
+              <div class="s-label">Activités créatives</div>
+              <div class="s-check">✓</div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+              <div class="s-icon">📚</div>
+              <div class="s-label">Aide aux devoirs</div>
+              <div class="s-check">✓</div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+              <div class="s-icon">🌙</div>
+              <div class="s-label">Garde de nuit</div>
+              <div class="s-check">✓</div>
+            </div>
+            <div class="service-card" onclick="toggleService(this)">
+              <div class="s-icon">🏖️</div>
+              <div class="s-label">Garde weekend</div>
+              <div class="s-check">✓</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">👶</div>
+            Tranches d'âge acceptées
+          </div>
+          <div class="age-chips">
+            <div class="age-chip selected" onclick="toggleChipOb(this)">🍼 0-12 mois</div>
+            <div class="age-chip selected" onclick="toggleChipOb(this)">👶 1-3 ans</div>
+            <div class="age-chip selected" onclick="toggleChipOb(this)">🧒 3-6 ans</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">👦 6-9 ans</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">🧑 9-12 ans</div>
+            <div class="age-chip" onclick="toggleChipOb(this)">♿ Besoins spéciaux</div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">📆</div>
+            Disponibilités hebdomadaires
+          </div>
+          <div style="margin-bottom:16px;font-size:13px;color:var(--warm-gray)">Sélectionnez vos jours habituellement disponibles. Vous pouvez gérer vos disponibilités précises depuis votre tableau de bord.</div>
+          <div class="avail-grid">
+            <div class="avail-day selected" onclick="toggleAvailDay(this)"><div class="d-label">Lun</div><div class="d-icon">☀️</div></div>
+            <div class="avail-day selected" onclick="toggleAvailDay(this)"><div class="d-label">Mar</div><div class="d-icon">☀️</div></div>
+            <div class="avail-day selected" onclick="toggleAvailDay(this)"><div class="d-label">Mer</div><div class="d-icon">☀️</div></div>
+            <div class="avail-day selected" onclick="toggleAvailDay(this)"><div class="d-label">Jeu</div><div class="d-icon">☀️</div></div>
+            <div class="avail-day selected" onclick="toggleAvailDay(this)"><div class="d-label">Ven</div><div class="d-icon">☀️</div></div>
+            <div class="avail-day" onclick="toggleAvailDay(this)"><div class="d-label">Sam</div><div class="d-icon">🌤️</div></div>
+            <div class="avail-day" onclick="toggleAvailDay(this)"><div class="d-label">Dim</div><div class="d-icon">😴</div></div>
+          </div>
+          <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="form-group" style="margin-bottom:0"><label class="form-label">Heure de début habituelle</label><input class="form-input" type="time" value="07:00"></div>
+            <div class="form-group" style="margin-bottom:0"><label class="form-label">Heure de fin habituelle</label><input class="form-input" type="time" value="18:00"></div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">👨‍👩‍👧</div>
+            Nombre d'enfants simultané
+          </div>
+          <div style="display:flex;gap:12px">
+            <div class="age-chip selected" onclick="selectMaxKids(this)" style="min-width:64px;text-align:center">1 enfant</div>
+            <div class="age-chip selected" onclick="selectMaxKids(this)" style="min-width:64px;text-align:center">2 enfants</div>
+            <div class="age-chip" onclick="selectMaxKids(this)" style="min-width:64px;text-align:center">3 enfants</div>
+            <div class="age-chip" onclick="selectMaxKids(this)" style="min-width:64px;text-align:center">4+ enfants</div>
+          </div>
+        </div>
+
+        <div class="ob-nav">
+          <button class="btn-prev" onclick="prevStep(4)">← Retour</button>
+          <button class="btn-next" onclick="nextStep(4)">Continuer →</button>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 5 — Tarifs & paiement -->
+      <div class="ob-page" id="ob-page-5">
+        <div class="ob-header">
+          <div class="ob-step-badge">💰 Étape 5 sur 6</div>
+          <div class="ob-title">Vos tarifs &<br>informations bancaires</div>
+          <div class="ob-sub">Définissez vos tarifs et ajoutez votre compte bancaire pour recevoir vos paiements. SuperFamily vous verse 60% de chaque transaction automatiquement.</div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">💲</div>
+            Tarifs horaires
+          </div>
+          <div style="background:rgba(46,125,82,0.06);border-radius:16px;padding:20px;margin-bottom:28px;border:1px solid rgba(46,125,82,0.15)">
+            <div style="font-size:13px;color:var(--warm-gray);margin-bottom:8px">Moyenne dans votre région (Montréal)</div>
+            <div style="display:flex;gap:24px">
+              <div><span style="font-weight:700;font-size:16px;color:var(--charcoal)">18–22$/h</span> <span style="font-size:12px;color:var(--warm-gray)">garde standard</span></div>
+              <div><span style="font-weight:700;font-size:16px;color:var(--charcoal)">22–28$/h</span> <span style="font-size:12px;color:var(--warm-gray)">besoins spéciaux</span></div>
+              <div><span style="font-weight:700;font-size:16px;color:var(--charcoal)">25–35$/h</span> <span style="font-size:12px;color:var(--warm-gray)">garde de nuit</span></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+            <div>
+              <label class="form-label">Tarif standard (semaine)</label>
+              <div class="tarif-input-wrap">
+                <div class="tarif-prefix">$</div>
+                <input class="tarif-input" type="number" value="18" min="10" max="100">
+                <div class="tarif-suffix">/ heure</div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Tarif weekend / soir</label>
+              <div class="tarif-input-wrap">
+                <div class="tarif-prefix">$</div>
+                <input class="tarif-input" type="number" value="22" min="10" max="100">
+                <div class="tarif-suffix">/ heure</div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Tarif garde de nuit</label>
+              <div class="tarif-input-wrap">
+                <div class="tarif-prefix">$</div>
+                <input class="tarif-input" type="number" value="120" min="50">
+                <div class="tarif-suffix">/ nuit</div>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Enfant supplémentaire (+)</label>
+              <div class="tarif-input-wrap">
+                <div class="tarif-prefix">$</div>
+                <input class="tarif-input" type="number" value="5" min="0" max="30">
+                <div class="tarif-suffix">/ heure</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;background:var(--cream);border-radius:16px;padding:20px">
+            <div style="font-size:13px;font-weight:700;margin-bottom:12px;color:var(--charcoal)">Simulation de revenus</div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--warm-gray);margin-bottom:8px">
+              <span>Si vous travaillez 30h/semaine à 18$/h</span>
+              <span>= 540$ brut</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--warm-gray);margin-bottom:8px">
+              <span>Commission SuperFamily (40%)</span>
+              <span style="color:#E53935">− 216$</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;padding-top:10px;border-top:1px solid var(--light-border)">
+              <span>Votre revenu net</span>
+              <span style="color:var(--terracotta)">324$ / semaine</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-section">
+          <div class="ob-section-title">
+            <div class="ob-section-icon">🏦</div>
+            Informations bancaires
+          </div>
+          <div style="font-size:13px;color:var(--warm-gray);margin-bottom:20px">Vos revenus sont versés chaque vendredi par virement direct. Vos coordonnées bancaires sont chiffrées et sécurisées.</div>
+          <div class="form-group">
+            <label class="form-label">Titulaire du compte</label>
+            <input class="form-input" value="Sophie Marchand" placeholder="Nom complet tel qu'il apparaît sur le compte">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Institution bancaire</label>
+              <select class="form-input">
+                <option selected>Desjardins</option>
+                <option>Banque Nationale</option>
+                <option>RBC</option>
+                <option>TD Canada Trust</option>
+                <option>BMO</option>
+                <option>CIBC</option>
+                <option>Scotiabank</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Numéro de transit (5 chiffres)</label>
+              <input class="form-input" placeholder="XXXXX" maxlength="5">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Numéro d'institution (3 chiffres)</label>
+              <input class="form-input" placeholder="XXX" maxlength="3">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Numéro de compte</label>
+              <input class="form-input" placeholder="XXXXXXXXXX" type="password">
+            </div>
+          </div>
+          <div class="upload-zone" id="void-cheque-zone" onclick="simulateUpload('void-cheque-zone','cheque_annule.jpg')" style="margin-top:8px">
+            <input type="file" accept="image/*,.pdf">
+            <div class="upload-icon">📋</div>
+            <div class="upload-title">Téléverser un chèque annulé (optionnel)</div>
+            <div class="upload-sub">Pour confirmer vos informations bancaires</div>
+            <div class="upload-success">✅ <span>Chèque chargé</span></div>
+          </div>
+        </div>
+
+        <div class="ob-section" style="background:rgba(46,125,82,0.04);border:1px solid rgba(46,125,82,0.15)">
+          <div style="display:flex;gap:14px;align-items:flex-start">
+            <div style="font-size:24px">✅</div>
+            <div>
+              <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer">
+                <input type="checkbox" style="margin-top:3px;accent-color:var(--terracotta);width:16px;height:16px">
+                <div style="font-size:14px;color:var(--charcoal);line-height:1.6">J'accepte les <a style="color:var(--terracotta);text-decoration:underline;cursor:pointer">conditions d'utilisation</a> et la <a style="color:var(--terracotta);text-decoration:underline;cursor:pointer">politique de confidentialité</a> de SuperFamily. Je confirme que toutes les informations fournies sont exactes et véridiques.</div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ob-nav">
+          <button class="btn-prev" onclick="prevStep(5)">← Retour</button>
+          <button class="btn-next" onclick="nextStep(5)" style="background:var(--terracotta-dark)">🚀 Soumettre mon profil</button>
+        </div>
+      </div>
+
+      <!-- ÉTAPE 6 — Confirmation -->
+      <div class="ob-page" id="ob-page-6">
+        <div class="congrats-screen">
+          <div class="congrats-icon">🎉</div>
+          <h2>Profil soumis avec succès !</h2>
+          <p>Félicitations Sophie ! Votre dossier est en cours de vérification par notre équipe. Vous recevrez une confirmation par e-mail dans les 24-48 heures ouvrables.</p>
+
+          <div class="checklist">
+            <div class="check-item"><div class="ci-icon">✅</div> Profil personnel complété</div>
+            <div class="check-item"><div class="ci-icon">🔍</div> Identité envoyée pour vérification</div>
+            <div class="check-item"><div class="ci-icon">🎓</div> Diplômes & certifications soumis</div>
+            <div class="check-item"><div class="ci-icon">📅</div> Services & disponibilités configurés</div>
+            <div class="check-item"><div class="ci-icon">💳</div> Informations bancaires enregistrées</div>
+          </div>
+
+          <div style="background:white;border-radius:24px;padding:32px;box-shadow:var(--shadow-soft);max-width:480px;width:100%;margin-bottom:32px;text-align:left">
+            <div style="font-weight:700;font-size:16px;margin-bottom:16px">📬 Prochaines étapes</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;font-size:14px;color:var(--warm-gray)"><span style="color:var(--terracotta);font-weight:700;min-width:60px">Maintenant</span> Vérification des documents par notre équipe</div>
+              <div style="display:flex;gap:12px;font-size:14px;color:var(--warm-gray)"><span style="color:var(--terracotta);font-weight:700;min-width:60px">24-48h</span> Confirmation de votre compte par e-mail</div>
+              <div style="display:flex;gap:12px;font-size:14px;color:var(--warm-gray)"><span style="color:var(--terracotta);font-weight:700;min-width:60px">Après</span> Votre profil devient visible aux familles</div>
+              <div style="display:flex;gap:12px;font-size:14px;color:var(--warm-gray)"><span style="color:var(--terracotta);font-weight:700;min-width:60px">Chaque vendredi</span> Versement de vos revenus</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:16px">
+            <button class="btn-large primary" onclick="showView('educators')">Voir mon tableau de bord</button>
+            <button class="btn-large secondary" onclick="showView('home')">Retour à l'accueil</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end ob-main -->
+  </div><!-- end onboarding-wrap -->
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span id="toast-message"></span>
+</div>
+
+<script>
+  function showView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewId)?.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function openModal(id) {
+    document.getElementById('modal-' + id)?.classList.add('active');
+  }
+  function closeModal(id) {
+    document.getElementById(id)?.classList.remove('active');
+  }
+  function closeModalIfBg(e, id) {
+    if (e.target === e.currentTarget) closeModal(id);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-message').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  function toggleChip(el) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function switchTab(btn, tab) {
+    btn.closest('.user-tabs').querySelectorAll('.user-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('features-parents').style.display = tab === 'parents' ? 'grid' : 'none';
+    document.getElementById('features-educateurs').style.display = tab === 'educateurs' ? 'grid' : 'none';
+  }
+
+  function adminTab(tab) {
+    ['users','bookings','transactions','analytics'].forEach(t => {
+      document.getElementById('admin-' + t).style.display = t === tab ? 'block' : 'none';
+    });
+    document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input-field');
+    if (!input.value.trim()) return;
+    const msgs = document.querySelector('.chat-messages');
+    const now = new Date().toLocaleTimeString('fr', {hour:'2-digit',minute:'2-digit'});
+    msgs.innerHTML += `<div class="message sent"><div class="message-bubble">${input.value}</div><div class="message-time">${now}</div></div>`;
+    input.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  // ===== ONBOARDING =====
+  let currentObStep = 1;
+  const totalObSteps = 6;
+
+  function goToStep(step) {
+    if (step > currentObStep) return; // can't skip forward
+    currentObStep = step;
+    updateObUI();
+  }
+
+  function nextStep(from) {
+    if (from < totalObSteps) {
+      currentObStep = from + 1;
+      updateObUI();
+      document.querySelector('.ob-main').scrollTop = 0;
+    }
+  }
+
+  function prevStep(from) {
+    if (from > 1) {
+      currentObStep = from - 1;
+      updateObUI();
+      document.querySelector('.ob-main').scrollTop = 0;
+    }
+  }
+
+  function updateObUI() {
+    // Pages
+    document.querySelectorAll('.ob-page').forEach((p, i) => {
+      p.classList.toggle('active', i + 1 === currentObStep);
+    });
+    // Sidebar steps
+    for (let i = 1; i <= totalObSteps; i++) {
+      const el = document.getElementById('sidebar-step-' + i);
+      if (!el) continue;
+      el.classList.remove('active', 'done');
+      if (i === currentObStep) el.classList.add('active');
+      else if (i < currentObStep) el.classList.add('done');
+      // Update checkmark on done steps
+      const num = el.querySelector('.ob-step-num');
+      if (i < currentObStep) num.textContent = '✓';
+      else num.textContent = i;
+    }
+    // Progress bar
+    const pct = Math.round(((currentObStep - 1) / (totalObSteps - 1)) * 100);
+    document.getElementById('ob-fill').style.width = pct + '%';
+    document.getElementById('ob-progress-pct').textContent = pct + '%';
+  }
+
+  function simulateUpload(zoneId, filename) {
+    const zone = document.getElementById(zoneId);
+    if (!zone) return;
+    if (zone.classList.contains('uploaded')) return;
+    zone.classList.add('uploaded');
+    const successEl = zone.querySelector('.upload-success');
+    if (successEl) successEl.querySelector('span').textContent = filename + ' — Chargé avec succès';
+    showToast('✅ ' + filename + ' téléversé');
+  }
+
+  function simulatePhotoUpload() {
+    const zone = document.getElementById('photo-zone');
+    const icon = document.getElementById('photo-icon');
+    if (!zone || !icon) return;
+    icon.textContent = '😊';
+    zone.style.borderColor = 'var(--terracotta)';
+    zone.style.background = 'rgba(46,125,82,0.06)';
+    zone.querySelector('div[style]') && (zone.querySelector('div[style]').textContent = 'Photo chargée !');
+    showToast('✅ Photo de profil ajoutée');
+  }
+
+  function toggleChipOb(el) {
+    el.classList.toggle('selected');
+  }
+
+  function toggleService(el) {
+    el.classList.toggle('selected');
+  }
+
+  function toggleAvailDay(el) {
+    el.classList.toggle('selected');
+  }
+
+  function selectMaxKids(el) {
+    el.closest('.age-chips, div').querySelectorAll('.age-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function toggleCert(num) {
+    const cb = document.getElementById('cert' + num + '-cb');
+    const fields = document.getElementById('cert' + num + '-fields');
+    if (!cb || !fields) return;
+    cb.checked = !cb.checked;
+    fields.style.display = cb.checked ? 'block' : 'none';
+    const parentDiv = cb.closest('div[style]') || cb.closest('div');
+    if (parentDiv) parentDiv.style.borderColor = cb.checked ? 'var(--terracotta)' : 'var(--light-border)';
+  }
+
+  document.getElementById('chat-input-field')?.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+</script>
+</body>
+</html>
